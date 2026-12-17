@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 도메인 변경 시 아래 head 상단의 도메인 문자열만 바꾸면 됩니다 (본문·내부 링크는 전부 상대경로) -->
+<link rel="canonical" href="https://tool.5minutes-info.com/text-count/">
+<meta property="og:url" content="https://tool.5minutes-info.com/text-count/">
+<link rel="alternate" hreflang="ko" href="https://tool.5minutes-info.com/text-count/">
+<link rel="alternate" hreflang="x-default" href="https://tool.5minutes-info.com/text-count/">
+<title>글자수 세기·텍스트 변환 - 공백 포함·제외와 바이트</title>
+<meta name="description" content="공백 포함·제외 글자수와 단어·줄·문단 수, UTF-8 바이트를 붙여넣는 즉시 셉니다. 대소문자·공백 정리·URL/Base64 변환도 한 화면에서. 입력 내용은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="5분 정보 도구">
+<meta property="og:title" content="글자수 세기·텍스트 변환 - 공백 포함·제외와 바이트">
+<meta property="og:description" content="공백 포함·제외 글자수와 단어·줄·문단 수, UTF-8 바이트를 실시간으로. 대소문자·공백 정리·URL/Base64 변환. 입력 내용은 서버로 전송되지 않습니다.">
+<meta name="theme-color" content="#f6f8fc">
+<style>
+:root{
+  --bg:#f6f8fc; --card:#ffffff; --ink:#0f172a; --ink2:#334155; --muted:#64748b;
+  --line:#e3e8f0; --line2:#eef2f8; --brand:#1d4ed8; --brand-d:#1639a6; --brand-soft:#eef4ff;
+  --accent:#0f766e; --accent-soft:#e8f6f4; --danger:#b42318; --danger-soft:#fef3f2;
+  --radius:14px; --radius-sm:10px;
+  --shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 26px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink); background:var(--bg);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--brand)}
+.wrap{max-width:1040px;margin:0 auto;padding:18px clamp(12px,3vw,22px) 56px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:10px 14px;border:1px solid var(--line);border-radius:8px;z-index:50}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+
+/* ── hub navigation (상대경로 전용) ── */
+.site-head{margin:0 0 14px}
+.hubnav{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;
+  padding:8px 10px 8px 12px;background:rgba(255,255,255,.96);
+  border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  font-size:12.5px;font-weight:700;
+}
+.hubnav .brand{color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:900;letter-spacing:-.01em;margin-right:auto;white-space:nowrap}
+.hubnav .brand b{color:var(--brand)}
+.hubnav-links{display:flex;flex-wrap:wrap;gap:3px;min-width:0}
+.hubnav-links a{color:var(--ink2);text-decoration:none;padding:5px 10px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.hubnav-links a:hover{background:var(--brand-soft);border-color:#d7e3ff}
+.hubnav-links a[aria-current="page"]{background:#12315a;border-color:#12315a;color:#fff}
+
+/* ── intro ── */
+.hero{margin:6px 0 14px}
+h1{margin:0 0 6px;font-size:clamp(23px,4vw,32px);letter-spacing:-.02em;line-height:1.25}
+.hero p{margin:0;color:var(--ink2);font-size:14.5px;max-width:64ch}
+.hero .hero-note{margin-top:6px;color:var(--muted);font-size:12.5px}
+
+/* ── 광고 슬롯: 정적 배치 + 높이 예약(CLS 방지) ── */
+.ad-slot{position:static;display:block;width:100%;margin:0;padding:0;background:transparent;border:0}
+#ad-top{min-height:100px;margin:14px 0 16px}
+#ad-result{min-height:120px;margin:22px 0 8px}
+#ad-mid{min-height:250px;margin:20px 0}
+
+/* ── 도구 카드 ── */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(14px,2.4vw,20px)}
+.editor-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;margin-bottom:6px}
+.editor-head label{font-size:13.5px;font-weight:800;color:var(--ink)}
+.editor-hint{font-size:12px;color:var(--muted)}
+#load-note{font-size:12px;color:var(--accent);font-weight:700}
+#load-note:empty{display:none}
+textarea#text{
+  display:block;width:100%;min-height:280px;padding:13px 14px;resize:vertical;
+  font-family:inherit;font-size:15px;line-height:1.72;color:var(--ink);
+  border:1.5px solid var(--line);border-radius:var(--radius-sm);background:#fcfdff;
+}
+textarea#text::placeholder{color:#98a6bb}
+textarea#text:focus{border-color:#9db9ff;background:#fff;outline:none;box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+.privacy-line{display:flex;gap:7px;align-items:flex-start;margin:9px 0 0;font-size:12.5px;color:#3d5b46;background:var(--accent-soft);border:1px solid #cfe9e4;border-radius:10px;padding:8px 10px}
+.privacy-line b{font-weight:800}
+.privacy-line .lock{flex:0 0 auto;line-height:1.4}
+
+/* ── 대용량 글 안내 ── */
+.huge-note{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 8px;padding:8px 10px;border-radius:10px;background:#fff8e6;border:1px solid #f0dcae;font-size:12.5px;color:#6b4b00}
+.huge-note[hidden]{display:none}
+.huge-note #huge-note-text{flex:1 1 220px;min-width:0;font-weight:700;line-height:1.5}
+.huge-note .btn{min-height:34px;padding:5px 11px;font-size:12px;background:#fff;border-color:#e4cd97;flex:0 0 auto}
+textarea#text.capped{background:#fbfcff;border-style:dashed;cursor:default}
+
+/* ── 지표 ── */
+.metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.metrics[aria-busy="true"] .m-v{opacity:.45}
+.m{background:#f8fafd;border:1px solid var(--line2);border-radius:12px;padding:9px 8px 10px;text-align:center;min-width:0}
+.m-v{display:block;font-size:clamp(19px,3.2vw,24px);font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#0e2b4d;line-height:1.15;word-break:break-all}
+.m-l{display:block;font-size:11.5px;font-weight:800;color:var(--ink2);margin-top:3px;line-height:1.3}
+.m-s{display:block;font-size:10.5px;color:var(--muted);line-height:1.2}
+.m-mid{background:#f2f7ff;border-color:#dbe7ff}
+.m-byte{background:#fff8f0;border-color:#f7e4cd}
+.metrics-foot{margin:7px 0 0;font-size:11.5px;color:var(--muted)}
+
+/* ── 변환 툴바 ── */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
+.tgroup{min-width:0}
+.tlabel{display:block;font-size:11px;font-weight:900;letter-spacing:.02em;color:var(--muted);margin:0 0 5px}
+.tbtns{display:flex;flex-wrap:wrap;gap:6px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:40px;padding:8px 12px;border-radius:10px;border:1px solid #d5deea;background:#fff;
+  color:var(--ink);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;line-height:1.25;
+  transition:background .12s,border-color .12s,transform .06s;
+}
+.btn:hover{background:#f2f6fc;border-color:#b9c9de}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-d);border-color:var(--brand-d)}
+.btn-quiet{background:#fbfcfe}
+
+/* ── 상태 메시지 ── */
+.status{margin:11px 0 0;font-size:13px;font-weight:700;line-height:1.55;padding:9px 11px;border-radius:10px;border:1px solid transparent}
+.status:empty{display:none;padding:0;border:0;margin:0}
+.status.ok{background:var(--accent-soft);border-color:#cfe9e4;color:#12564f}
+.status.err{background:var(--danger-soft);border-color:#f6d4d0;color:var(--danger)}
+.status.info{background:#f4f7fc;border-color:var(--line);color:var(--ink2)}
+
+/* ── 설명 영역 ── */
+.sec{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(15px,2.6vw,22px);margin:16px 0}
+.sec h2{margin:0 0 10px;font-size:clamp(17px,2.6vw,20px);letter-spacing:-.015em}
+.sec h3{margin:16px 0 4px;font-size:14.5px}
+.sec p{margin:8px 0 0;font-size:13.8px;color:var(--ink2)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;background:#f8fafd;border:1px solid var(--line2);border-radius:12px;padding:12px 12px 12px 44px;font-size:13.4px;color:var(--ink2)}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:11px;top:11px;width:23px;height:23px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.steps b{color:var(--ink)}
+dl.crit{margin:6px 0 0;display:grid;grid-template-columns:150px minmax(0,1fr);gap:2px 14px;font-size:13.4px}
+dl.crit dt{font-weight:900;color:#0e2b4d;padding:7px 0;border-top:1px solid var(--line2)}
+dl.crit dd{margin:0;padding:7px 0;color:var(--ink2);border-top:1px solid var(--line2)}
+dl.crit dt:first-of-type,dl.crit dt:first-of-type+dd{border-top:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:#f1f4fa;border:1px solid #e3e9f3;border-radius:5px;padding:1px 4px;color:#1f3a63}
+ul.plain{margin:8px 0 0;padding-left:18px;font-size:13.6px;color:var(--ink2)}
+ul.plain li+li{margin-top:5px}
+.callout{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--accent-soft);border:1px solid #cfe9e4;font-size:13.2px;color:#12564f;font-weight:700}
+
+/* ── FAQ ── */
+.faq{margin:2px 0 0;padding:0;list-style:none}
+.faq li{border:1px solid var(--line2);border-radius:12px;background:#fbfcfe;margin:0 0 8px;overflow:hidden}
+.faq li:last-child{margin-bottom:0}
+.faq summary{cursor:pointer;padding:11px 13px;font-size:14px;font-weight:800;color:var(--ink);list-style:none;display:flex;gap:9px;align-items:flex-start}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";flex:0 0 auto;width:19px;height:19px;border-radius:6px;background:var(--brand-soft);color:var(--brand);font-size:11.5px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.faq summary:hover{background:#f3f7fd}
+.faq .a{padding:0 13px 12px 41px;font-size:13.4px;color:var(--ink2);margin:0}
+.faq details[open] summary{background:#f3f7fd}
+
+/* ── 관련 도구 ── */
+.rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin:4px 0 0}
+.rel a{display:block;text-decoration:none;color:var(--ink);background:#f8fafd;border:1px solid var(--line2);border-radius:12px;padding:11px 12px}
+.rel a:hover{background:var(--brand-soft);border-color:#d7e3ff}
+.rel b{display:block;font-size:13.8px;font-weight:900}
+.rel span{display:block;font-size:12.2px;color:var(--muted);margin-top:2px}
+
+/* ── footer ── */
+footer{margin:22px 0 0;padding:14px 2px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between}
+footer a{color:var(--muted)}
+
+@media (max-width:900px){
+  .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding-top:12px}
+  .hubnav{border-radius:12px;padding:7px 8px;font-size:12px;gap:5px 8px}
+  .hubnav .brand{width:100%;margin:0 0 2px}
+  .hubnav-links a{padding:5px 8px}
+  textarea#text{min-height:220px;font-size:16px}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .m-v{font-size:21px}
+  .tools{grid-template-columns:1fr}
+  .tbtns{gap:6px}
+  .btn{flex:1 1 auto;min-width:calc(50% - 6px);font-size:13px}
+  dl.crit{grid-template-columns:1fr;gap:0}
+  dl.crit dt{padding-bottom:0;border-top:1px solid var(--line2);padding-top:8px}
+  dl.crit dd{padding-top:1px;border-top:0;padding-bottom:8px}
+  .faq .a{padding-left:13px}
+  #ad-result{margin-top:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#tool">본문 바로가기</a>
+
+<header class="site-head">
+  <!-- 미구현 경로(허브·2·3차 도구)는 배포 전까지 숨김.
+       허브 배포 시: <span class="brand">를 <a class="brand" href="/">로 되돌리고,
+       2·3차 도구 배포 시: 해당 경로 링크의 hidden·style="display:none"을 제거한다. -->
+  <nav class="hubnav" aria-label="도구 허브">
+    <span class="brand">5분 정보 <b>도구</b></span>
+    <div class="hubnav-links">
+      <a href="/" hidden style="display:none">홈</a>
+      <a href="/text-count/" aria-current="page">글자수 세기</a>
+      <a href="/image-convert/" hidden style="display:none">이미지 변환</a>
+      <a href="/pdf-merge/" hidden style="display:none">PDF 합치기</a>
+      <a href="/pdf-split/" hidden style="display:none">PDF 분할</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>글자수 세기·텍스트 변환</h1>
+    <p>붙여넣는 순간 공백 포함·제외 글자수와 단어·줄·문단 수, UTF-8 바이트가 함께 갱신됩니다. 대소문자·공백 정리와 URL/Base64 변환까지 같은 화면에서 끝내세요.</p>
+    <p class="hero-note">회원가입 없이 무료 · 설치 없이 브라우저에서 바로</p>
+  </div>
+
+  <div id="ad-top" class="ad-slot" aria-hidden="true"></div>
+
+  <section class="card" id="tool" aria-labelledby="tool-h">
+    <h2 id="tool-h" class="sr-only">글자수 세기와 텍스트 변환 도구</h2>
+
+    <div class="editor-head">
+      <label for="text">텍스트</label>
+      <span class="editor-hint" id="editor-hint">붙여넣기(Ctrl+V) 또는 아래 [.txt 불러오기]</span>
+      <span id="load-note"></span>
+    </div>
+    <div class="huge-note" id="huge-note" hidden>
+      <span aria-hidden="true">⚡</span>
+      <span id="huge-note-text"></span>
+      <button class="btn" id="btn-show-all" type="button">전체 표시</button>
+      <button class="btn" id="btn-summary" type="button" hidden>요약 표시</button>
+    </div>
+    <textarea id="text" spellcheck="false" aria-describedby="privacy-line metrics-foot huge-note-text" placeholder="여기에 글을 붙여넣으세요. 자기소개서, 과제, 게시글 초안, 번역문 무엇이든 됩니다."></textarea>
+
+    <p class="privacy-line" id="privacy-line"><span class="lock" aria-hidden="true">🔒</span><span><b>선택한 파일은 서버로 업로드되지 않고 이 기기의 브라우저 안에서만 처리됩니다.</b> 입력한 내용은 자동 저장되지 않으며 새로고침하면 사라집니다.</span></p>
+
+    <div class="metrics" id="metrics" aria-busy="false" role="group" aria-label="글자수 지표">
+      <div class="m"><span class="m-v" id="m-total" data-raw="0">0</span><span class="m-l">공백 포함</span><span class="m-s">글자</span></div>
+      <div class="m m-mid"><span class="m-v" id="m-nospace" data-raw="0">0</span><span class="m-l">공백 제외</span><span class="m-s">글자</span></div>
+      <div class="m"><span class="m-v" id="m-words" data-raw="0">0</span><span class="m-l">단어</span><span class="m-s">개</span></div>
+      <div class="m"><span class="m-v" id="m-lines" data-raw="0">0</span><span class="m-l">줄</span><span class="m-s">개</span></div>
+      <div class="m"><span class="m-v" id="m-paras" data-raw="0">0</span><span class="m-l">문단</span><span class="m-s">개</span></div>
+      <div class="m m-byte"><span class="m-v" id="m-bytes" data-raw="0">0</span><span class="m-l">UTF-8 바이트</span><span class="m-s">B</span></div>
+    </div>
+    <p class="metrics-foot" id="metrics-foot">글자는 자소(그래핌) 단위로 이모지도 1자, 공백 제외는 모든 공백 문자 제외, 단어는 공백 구분, 바이트는 UTF-8 기준입니다. 사이트·기관마다 기준이 다를 수 있습니다. <a href="#criteria">계산 기준 자세히</a></p>
+
+    <div class="tools" role="group" aria-label="텍스트 변환 도구">
+      <div class="tgroup">
+        <span class="tlabel">대소문자</span>
+        <div class="tbtns">
+          <button class="btn" id="btn-upper" type="button">대문자로</button>
+          <button class="btn" id="btn-lower" type="button">소문자로</button>
+          <button class="btn" id="btn-capitalize" type="button" title="문장이 시작하는 첫 글자를 대문자로 바꿉니다">첫 글자 대문자</button>
+        </div>
+      </div>
+      <div class="tgroup">
+        <span class="tlabel">공백·줄</span>
+        <div class="tbtns">
+          <button class="btn" id="btn-tidy" type="button" title="연속 공백을 한 칸으로, 줄 끝 공백과 겹친 빈 줄을 정리합니다">공백·빈 줄 정리</button>
+          <button class="btn" id="btn-nonl" type="button" title="줄바꿈을 공백 한 칸으로 바꿉니다">줄바꿈 제거</button>
+        </div>
+      </div>
+      <div class="tgroup">
+        <span class="tlabel">인코딩</span>
+        <div class="tbtns">
+          <button class="btn" id="btn-urlenc" type="button">URL 인코딩</button>
+          <button class="btn" id="btn-urldec" type="button">URL 디코딩</button>
+          <button class="btn" id="btn-b64enc" type="button">Base64 인코딩</button>
+          <button class="btn" id="btn-b64dec" type="button">Base64 디코딩</button>
+        </div>
+      </div>
+      <div class="tgroup">
+        <span class="tlabel">가져오기·내보내기</span>
+        <div class="tbtns">
+          <button class="btn btn-quiet" id="btn-file" type="button">.txt 불러오기</button>
+          <button class="btn btn-primary" id="btn-copy" type="button">복사</button>
+          <button class="btn btn-quiet" id="btn-undo" type="button" disabled>실행 취소</button>
+          <button class="btn btn-quiet" id="btn-clear" type="button">지우기</button>
+        </div>
+      </div>
+    </div>
+    <input type="file" id="file" accept=".txt,text/plain" class="sr-only" tabindex="-1" aria-hidden="true">
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <noscript><p class="status err">이 도구는 브라우저에서 자바스크립트로 동작합니다. 자바스크립트를 켜면 글자수 계산과 변환을 쓸 수 있습니다.</p></noscript>
+  </section>
+
+  <div id="ad-result" class="ad-slot" aria-hidden="true"></div>
+
+  <section class="sec" id="how" aria-labelledby="how-h">
+    <h2 id="how-h">사용법 3단계</h2>
+    <ol class="steps">
+      <li><b>글을 넣습니다.</b> 위 입력창에 붙여넣거나 <b>[.txt 불러오기]</b>로 텍스트 파일을 엽니다. 파일은 10MB까지 열립니다.</li>
+      <li><b>숫자를 확인합니다.</b> 공백 포함·제외 글자수, 단어·줄·문단 수, UTF-8 바이트가 입력과 동시에 갱신됩니다.</li>
+      <li><b>다듬고 가져갑니다.</b> 필요한 변환을 누른 뒤 <b>[복사]</b>로 다른 곳에 붙여넣습니다. 결과가 마음에 들지 않으면 <b>[실행 취소]</b>로 한 단계 되돌립니다.</li>
+    </ol>
+    <p>변환은 입력창의 글을 그대로 바꿔 놓는 방식입니다. 원본을 남기고 싶다면 먼저 <b>[복사]</b>로 한 번 저장해 두세요.</p>
+  </section>
+
+  <div id="ad-mid" class="ad-slot" aria-hidden="true"></div>
+
+  <section class="sec" id="criteria" aria-labelledby="criteria-h">
+    <h2 id="criteria-h">계산 기준과 제한</h2>
+    <dl class="crit">
+      <dt>글자수</dt>
+      <dd>유니코드 자소(그래핌) 단위로 셉니다. 화면에 한 덩어리로 보이면 1자입니다 — <code>안녕</code> 2자, <code>👋🏽</code> 1자, <code>🇰🇷</code> 1자, <code>👨‍👩‍👧‍👦</code> 1자. 한글 자모를 따로 입력해도(ㄱ+ㅏ) 눈에 보이는 대로 묶어 셉니다.</dd>
+      <dt>공백 제외</dt>
+      <dd>스페이스, 탭, 줄바꿈, 전각 공백(U+3000), 줄바꿈 없는 공백(NBSP)까지 모든 공백 문자를 빼고 셉니다. 글자 사이 공백을 지우면 공백 포함 글자수와 같아집니다.</dd>
+      <dt>단어</dt>
+      <dd>앞뒤 공백을 지운 뒤 공백으로 구분한 덩어리 수입니다. 쉼표·마침표·따옴표는 앞 단어에 붙어 한 단어로 셉니다. 공백만 있으면 0개입니다.</dd>
+      <dt>줄</dt>
+      <dd>줄바꿈 문자를 기준으로 셉니다. 줄바꿈은 LF 한 글자로 정규화해 셉니다. 윈도우에서 쓰는 CRLF도 1자·1줄로 셉니다. 끝에 줄바꿈이 있으면 마지막 빈 줄도 1줄로 포함됩니다. 빈 입력은 0줄입니다.</dd>
+      <dt>문단</dt>
+      <dd>빈 줄로 나뉜 덩어리 수입니다. 빈 줄만 있는 구간은 세지 않으므로, 빈 줄이 아무리 많아도 문단 수는 늘지 않습니다.</dd>
+      <dt>바이트</dt>
+      <dd>UTF-8 기준입니다. 한글 3바이트, 영문·숫자·공백 1바이트, 이모지 4바이트 이상(ZWJ 조합은 조각 수만큼). 오래된 제출 시스템이 쓰는 EUC-KR(CP949)은 한글이 2바이트라 숫자가 더 작게 나옵니다.</dd>
+      <dt>파일</dt>
+      <dd><code>.txt</code> 파일만 열 수 있고 최대 10MB입니다. UTF-8을 먼저 시도하고, 깨지면 EUC-KR(CP949)로 다시 읽습니다. 이미지·PDF·워드 파일은 지원하지 않습니다.</dd>
+      <dt>대용량 글</dt>
+      <dd>10만 자를 넘으면 화면에는 앞 10만 자만 표시합니다(편집 잠금). 글자수·변환·복사·파일 불러오기는 전체 글에 똑같이 적용되고, 끝까지 직접 고치려면 안내 줄의 [전체 표시]를 누릅니다. 3만 자가 넘는 계산은 백그라운드 작업(웹 워커)으로 넘겨 입력 화면이 멈추지 않게 했습니다.</dd>
+      <dt>길이 제한</dt>
+      <dd>UTF-16 기준 100만 단위까지 확인했습니다. 그보다 큰 글은 브라우저 메모리에 따라 느려질 수 있고, 계산이 끝나기 전에는 지표 숫자가 흐리게 표시됩니다.</dd>
+      <dt>되돌리기</dt>
+      <dd>변환은 한 단계만 되돌릴 수 있습니다. 여러 번 변환했다면 마지막 변환 직전 상태로 돌아갑니다.</dd>
+    </dl>
+    <h3>입력한 내용은 어디로 가나요</h3>
+    <ul class="plain">
+      <li><b>선택한 파일은 서버로 업로드되지 않고 이 기기의 브라우저 안에서만 처리됩니다.</b> 글자수 계산과 변환은 모두 이 브라우저 안에서 끝납니다.</li>
+      <li>입력한 글은 <code>localStorage</code>·쿠키 같은 곳에 <b>자동 저장하지 않습니다.</b> 새로고침하거나 탭을 닫으면 사라지니 필요한 글은 직접 복사해 두세요.</li>
+      <li>이 페이지에는 광고 영역이 있고, 광고가 게재되면 광고 사업자의 스크립트가 로드될 수 있습니다. 그 경우에도 입력한 텍스트와 파일 이름은 광고·분석 요청에 넣지 않습니다.</li>
+      <li>브라우저 확장 프로그램이나 기기 자체의 화면 캡처처럼 이 페이지 밖에서 일어나는 일은 이 도구가 통제할 수 없습니다.</li>
+    </ul>
+    <p class="callout">정확한 글자수는 제출처 안내와 함께 확인하세요. 같은 글도 기관의 계산 기준에 따라 몇 자씩 달라질 수 있습니다.</p>
+  </section>
+
+  <section class="sec" id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <ul class="faq">
+      <li><details><summary>공백 포함과 공백 제외 글자수는 어떻게 다른가요?</summary><p class="a">공백 포함은 스페이스·탭·줄바꿈까지 모두 세고, 공백 제외는 그것들을 빼고 셉니다. 자기소개서·과제 제출은 대부분 공백 포함 기준이지만 기관마다 안내가 다르니 제출 화면의 문구를 먼저 확인하세요.</p></details></li>
+      <li><details><summary>이모지는 몇 자로 세나요?</summary><p class="a">화면에 보이는 한 덩어리를 1자로 셉니다. 손 흔드는 이모지에 피부색이 붙은 경우, 국기, 가족 이모지 모두 1자입니다. 다만 UTF-8 바이트 수는 그만큼 늘어나 4바이트 이상으로 계산됩니다.</p></details></li>
+      <li><details><summary>여기 바이트 수와 제출 사이트의 바이트가 다른 이유는 무엇인가요?</summary><p class="a">이 페이지는 UTF-8 기준으로 셉니다. 오래된 제출 시스템은 EUC-KR(CP949) 기준이라 한글이 2바이트로 잡혀 숫자가 작게 나옵니다. 제출처가 기준을 밝히지 않으면 한도에 딱 맞추지 말고 여유를 두고 작성하세요.</p></details></li>
+      <li><details><summary>입력한 글이 저장되거나 어디로 전송되나요?</summary><p class="a">전송되지 않습니다. 글은 이 브라우저 안에서만 계산되고 자동 저장도 하지 않아 새로고침하면 사라집니다. 서버로 나가는 요청이 0건인지는 개발 단계에서 네트워크 기록으로 확인했습니다.</p></details></li>
+      <li><details><summary>100만 자처럼 아주 긴 글도 셀 수 있나요?</summary><p class="a">됩니다. UTF-16 기준 100만 단위까지 확인했습니다. 3만 자가 넘는 계산은 백그라운드에서 처리해 입력 화면이 멈추지 않고, 10만 자가 넘으면 화면에는 앞 10만 자만 보여 줍니다. 이때도 글자수·변환·복사는 전체 글 기준입니다.</p></details></li>
+      <li><details><summary>Base64나 URL 디코딩이 실패한다고 나옵니다.</summary><p class="a">풀 수 없는 문자나 잘린 문자열이 섞였을 때입니다. 이때는 원문을 지우지 않고 그대로 두었으니 안심하고 고쳐서 다시 시도하세요. 원본이 URL 인코딩인지 Base64인지, URL-safe 형태인지 확인하면 대부분 해결됩니다.</p></details></li>
+      <li><details><summary>휴대폰에서도 쓸 수 있나요?</summary><p class="a">같은 페이지가 모바일 화면에 맞춰 표시되고, .txt 파일(UTF-8·EUC-KR)도 불러올 수 있습니다. 지금까지 확인한 환경은 리눅스 크롬(헤드리스)이고, iOS Safari 등 다른 브라우저는 아직 확인하지 못했습니다.</p></details></li>
+    </ul>
+  </section>
+
+  <!-- 관련 도구 4종은 허브·2·3차 도구가 배포되기 전까지 통째로 숨긴다(빈 섹션 노출 방지).
+       배포되면 section의 hidden과 각 링크의 hidden·style="display:none"을 차례로 제거한다. -->
+  <section class="sec" id="related" aria-labelledby="related-h" hidden style="display:none">
+    <h2 id="related-h">관련 도구</h2>
+    <div class="rel">
+      <a href="/" hidden style="display:none"><b>도구 허브</b><span>5분 정보의 무료 도구 모음</span></a>
+      <a href="/image-convert/" hidden style="display:none"><b>이미지 변환</b><span>JPG·PNG·WebP 변환과 리사이즈</span></a>
+      <a href="/pdf-merge/" hidden style="display:none"><b>PDF 합치기</b><span>여러 PDF를 한 파일로</span></a>
+      <a href="/pdf-split/" hidden style="display:none"><b>PDF 분할</b><span>페이지 범위 추출·나눠 저장</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 5분 정보 도구 · 입력한 내용은 서버로 전송되지 않습니다.</span>
+    <span><a href="/" hidden style="display:none">홈 · </a><a href="/text-count/">글자수 세기</a> · <a href="#criteria">계산 기준</a> · <a href="#how">사용법</a></span>
+  </footer>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"공백 포함과 공백 제외 글자수는 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"공백 포함은 스페이스·탭·줄바꿈까지 모두 세고, 공백 제외는 그것들을 빼고 셉니다. 자기소개서·과제 제출은 대부분 공백 포함 기준이지만 기관마다 안내가 다르니 제출 화면의 문구를 먼저 확인하세요."}},
+    {"@type":"Question","name":"이모지는 몇 자로 세나요?","acceptedAnswer":{"@type":"Answer","text":"화면에 보이는 한 덩어리를 1자로 셉니다. 손 흔드는 이모지에 피부색이 붙은 경우, 국기, 가족 이모지 모두 1자입니다. 다만 UTF-8 바이트 수는 그만큼 늘어나 4바이트 이상으로 계산됩니다."}},
+    {"@type":"Question","name":"여기 바이트 수와 제출 사이트의 바이트가 다른 이유는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"이 페이지는 UTF-8 기준으로 셉니다. 오래된 제출 시스템은 EUC-KR(CP949) 기준이라 한글이 2바이트로 잡혀 숫자가 작게 나옵니다. 제출처가 기준을 밝히지 않으면 한도에 딱 맞추지 말고 여유를 두고 작성하세요."}},
+    {"@type":"Question","name":"입력한 글이 저장되거나 어디로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"전송되지 않습니다. 글은 이 브라우저 안에서만 계산되고 자동 저장도 하지 않아 새로고침하면 사라집니다. 서버로 나가는 요청이 0건인지는 개발 단계에서 네트워크 기록으로 확인했습니다."}},
+    {"@type":"Question","name":"100만 자처럼 아주 긴 글도 셀 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"됩니다. UTF-16 기준 100만 단위까지 확인했습니다. 3만 자가 넘는 계산은 백그라운드에서 처리해 입력 화면이 멈추지 않고, 10만 자가 넘으면 화면에는 앞 10만 자만 보여 줍니다. 이때도 글자수·변환·복사는 전체 글 기준입니다."}},
+    {"@type":"Question","name":"Base64나 URL 디코딩이 실패한다고 나옵니다.","acceptedAnswer":{"@type":"Answer","text":"풀 수 없는 문자나 잘린 문자열이 섞였을 때입니다. 이때는 원문을 지우지 않고 그대로 두었으니 안심하고 고쳐서 다시 시도하세요. 원본이 URL 인코딩인지 Base64인지, URL-safe 형태인지 확인하면 대부분 해결됩니다."}},
+    {"@type":"Question","name":"휴대폰에서도 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"같은 페이지가 모바일 화면에 맞춰 표시되고, .txt 파일(UTF-8·EUC-KR)도 불러올 수 있습니다. 지금까지 확인한 환경은 리눅스 크롬(헤드리스)이고, iOS Safari 등 다른 브라우저는 아직 확인하지 못했습니다."}}
+  ]
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ── 준비 ───────────────────────────────────────────── */
+  var ta = document.getElementById("text");
+  var metricsEl = document.getElementById("metrics");
+  var statusEl = document.getElementById("status");
+  var loadNote = document.getElementById("load-note");
+  var fileInput = document.getElementById("file");
+  var btnUndo = document.getElementById("btn-undo");
+
+  var MAX_FILE = 10 * 1024 * 1024;      // 10MB
+  var SLOW_TEXT = 30000;               // 이 이상이면 "계산 중" 표시 + 워커 계산
+  var WORKER_MIN = 30000;              // 이 이상이면 계산을 웹 워커로 넘김
+  var CAP = 100000;                    // 화면에 한 번에 그리는 최대 글자 수
+  var DEBOUNCE = 110;
+
+  var formatter = new Intl.NumberFormat("ko-KR");
+  var encoder = new TextEncoder();
+  var seg = (typeof Intl !== "undefined" && typeof Intl.Segmenter === "function")
+    ? new Intl.Segmenter("ko", { granularity: "grapheme" })
+    : null;
+
+  var M = {
+    total: document.getElementById("m-total"),
+    nospace: document.getElementById("m-nospace"),
+    words: document.getElementById("m-words"),
+    lines: document.getElementById("m-lines"),
+    paras: document.getElementById("m-paras"),
+    bytes: document.getElementById("m-bytes")
+  };
+
+  var hugeNote = document.getElementById("huge-note");
+  var hugeTextEl = document.getElementById("huge-note-text");
+  var btnShowAll = document.getElementById("btn-show-all");
+  var btnSummary = document.getElementById("btn-summary");
+
+  var undoSnapshot = null;
+  var timer = null;
+  var fullText = null;   // 요약 표시 모드에서만 값이 있음(= 전체 글, 입력창은 앞부분만)
+  var forceFull = false; // 사용자가 [전체 표시]를 눌러 전체를 그리는 상태
+
+  /* QA·성능 측정용 타임스탬프(텍스트 자체는 담지 않음) */
+  window.__tc = { inputAt: null, doneAt: null, paintAt: null, computeMs: null, totalMs: null, paintMs: null,
+                  runs: 0, chars: 0, workerUsed: false, capped: false };
+
+  /* ── 대용량 표시 제한 ──────────────────────────────── */
+  function getText() { return fullText !== null ? fullText : ta.value; }
+
+  function showHugeNote(kind, len) {
+    hugeNote.hidden = false;
+    if (kind === "summary") {
+      hugeTextEl.textContent = "전체 " + formatter.format(len) + "자 중 앞 " + formatter.format(CAP) +
+        "자만 화면에 표시합니다. 글자수·변환·복사는 전체 글에 적용됩니다.";
+      btnShowAll.hidden = false;
+      btnSummary.hidden = true;
+    } else {
+      hugeTextEl.textContent = "전체 " + formatter.format(len) + "자를 화면에 그리는 중입니다. 편집이 느리면 [요약 표시]로 앞 " +
+        formatter.format(CAP) + "자만 볼 수 있습니다.";
+      btnShowAll.hidden = true;
+      btnSummary.hidden = false;
+    }
+  }
+
+  function hideHugeNote() {
+    hugeNote.hidden = true;
+    btnShowAll.hidden = true;
+    btnSummary.hidden = true;
+  }
+
+  function enterSummary(text) {
+    fullText = text;
+    window.__tc.capped = true;
+    ta.readOnly = true;
+    ta.setAttribute("readonly", "readonly");
+    ta.classList.add("capped");
+    ta.value = text.slice(0, CAP);   // 붙여넣기 직후 동기적으로 줄여 큰 화면 그리기를 피함
+    showHugeNote("summary", text.length);
+    scheduleCompute(0);
+  }
+
+  function leaveSummary() {
+    var t = fullText;
+    fullText = null;
+    window.__tc.capped = false;
+    ta.readOnly = false;
+    ta.removeAttribute("readonly");
+    ta.classList.remove("capped");
+    return t;
+  }
+
+  /* ── 글자 세기 ─────────────────────────────────────── */
+  function graphemeCount(s) {
+    if (!s) return 0;
+    if (seg) {
+      var n = 0;
+      for (var it = seg.segment(s)[Symbol.iterator](), r = it.next(); !r.done; r = it.next()) n++;
+      return n;
+    }
+    return Array.from(s).length;
+  }
+
+  function countAll(s) {
+    var total = graphemeCount(s);
+    var noSpaceStr = s.replace(/\s/g, "");
+    var nospace = total === 0 ? 0 : graphemeCount(noSpaceStr);
+    var trimmed = s.trim();
+    var words = trimmed === "" ? 0 : trimmed.split(/\s+/).length;
+    var lines = s === "" ? 0 : s.split(/\r\n|\r|\n/).length;
+    var paras = 0;
+    if (trimmed !== "") {
+      var blocks = s.replace(/\r\n?/g, "\n").split(/\n\s*\n/);
+      for (var i = 0; i < blocks.length; i++) if (blocks[i].trim() !== "") paras++;
+    }
+    var bytes = encoder.encode(s).length;
+    return { total: total, nospace: nospace, words: words, lines: lines, paras: paras, bytes: bytes };
+  }
+
+  function paint(res) {
+    M.total.textContent = formatter.format(res.total);
+    M.total.dataset.raw = res.total;
+    M.nospace.textContent = formatter.format(res.nospace);
+    M.nospace.dataset.raw = res.nospace;
+    M.words.textContent = formatter.format(res.words);
+    M.words.dataset.raw = res.words;
+    M.lines.textContent = formatter.format(res.lines);
+    M.lines.dataset.raw = res.lines;
+    M.paras.textContent = formatter.format(res.paras);
+    M.paras.dataset.raw = res.paras;
+    M.bytes.textContent = formatter.format(res.bytes);
+    M.bytes.dataset.raw = res.bytes;
+    metricsEl.setAttribute("aria-busy", "false");
+  }
+
+  function applyResult(res, ms, chars) {
+    paint(res);
+    var startAt = window.__tc.inputAt;
+    window.__tc.computeMs = Math.round(ms * 10) / 10;
+    window.__tc.doneAt = performance.now();
+    window.__tc.totalMs = Math.round((window.__tc.doneAt - startAt) * 10) / 10;
+    window.__tc.chars = chars;
+    window.__tc.runs += 1;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        window.__tc.paintAt = performance.now();
+        window.__tc.paintMs = Math.round((window.__tc.paintAt - startAt) * 10) / 10;
+      });
+    });
+  }
+
+  /* ── 계산 스케줄러 (큰 글은 웹 워커로) ─────────────── */
+  var WORKER_SRC = [
+    'var seg = null; try { seg = new Intl.Segmenter("ko", { granularity: "grapheme" }); } catch (e) {}',
+    'function gc(s) { if (!s) return 0; if (seg) { var n = 0; for (var it = seg.segment(s)[Symbol.iterator](), r = it.next(); !r.done; r = it.next()) n++; return n; } return Array.from(s).length; }',
+    'var enc = new TextEncoder();',
+    'self.onmessage = function (e) {',
+    '  var d = e.data, t = d.text, t0 = performance.now();',
+    '  var total = gc(t);',
+    '  var nospace = total === 0 ? 0 : gc(t.replace(/\\s/g, ""));',
+    '  var tr = t.trim();',
+    '  var words = tr === "" ? 0 : tr.split(/\\s+/).length;',
+    '  var lines = t === "" ? 0 : t.split(/\\r\\n|\\r|\\n/).length;',
+    '  var paras = 0;',
+    '  if (tr !== "") { var b = t.replace(/\\r\\n?/g, "\\n").split(/\\n\\s*\\n/); for (var i = 0; i < b.length; i++) if (b[i].trim() !== "") paras++; }',
+    '  var bytes = enc.encode(t).length;',
+    '  self.postMessage({ id: d.id, ms: performance.now() - t0, chars: t.length,',
+    '    counts: { total: total, nospace: nospace, words: words, lines: lines, paras: paras, bytes: bytes } });',
+    '};'
+  ].join("\n");
+
+  var worker = null;
+  var workerTried = false;
+  var workerDisabled = false;   // 워커를 쓸 수 없는 환경(CSP가 blob 워커 차단 등)
+  var latestId = 0;
+  var pendingReq = null;        // 워커에 보낸 마지막 요청(워커가 죽으면 이 글로 메인 스레드에서 마무리)
+
+  function computeOnMainThread(text, id) {
+    var t0 = performance.now();
+    var res = countAll(text);
+    var ms = performance.now() - t0;
+    if (id !== latestId) return;   // 그 사이 더 새로운 입력이 들어왔으면 버린다
+    window.__tc.workerUsed = false;
+    applyResult(res, ms, text.length);
+  }
+
+  /* 워커가 비동기로 실패하는 경우(예: CSP가 blob 워커를 막음): 워커를 버리고
+     같은 글을 메인 스레드에서 바로 계산해 지표가 영원히 멈춰 있지 않게 한다. */
+  function failWorker() {
+    if (workerDisabled) return;
+    workerDisabled = true;
+    try { if (worker) worker.terminate(); } catch (e) {}
+    worker = null;
+    var req = pendingReq;
+    pendingReq = null;
+    if (req && req.id === latestId) computeOnMainThread(req.text, req.id);
+  }
+
+  function ensureWorker() {
+    if (workerDisabled) return null;
+    if (workerTried) return worker;
+    workerTried = true;
+    try {
+      worker = new Worker(URL.createObjectURL(new Blob([WORKER_SRC], { type: "text/javascript" })));
+      worker.onmessage = function (e) {
+        var d = e.data;
+        if (d.id !== latestId) return;   // 더 새로운 계산 요청이 있으면 버린다
+        pendingReq = null;
+        window.__tc.workerUsed = true;
+        applyResult(d.counts, d.ms, d.chars);
+      };
+      worker.onerror = function () { failWorker(); return true; };   // 콘솔 오류 전파 대신 즉시 폴백
+    } catch (e) {
+      worker = null;
+      workerDisabled = true;   // 동기 생성 실패도 재시도하지 않고 메인 스레드로
+    }
+    return worker;
+  }
+
+  function scheduleCompute(delay) {
+    window.__tc.inputAt = performance.now();
+    var text = getText();
+    if (text.length >= SLOW_TEXT) metricsEl.setAttribute("aria-busy", "true");
+    clearTimeout(timer);
+    timer = setTimeout(function () { runCompute(text); }, typeof delay === "number" ? delay : DEBOUNCE);
+  }
+
+  function runCompute(text) {
+    var id = ++latestId;
+    if (text.length >= WORKER_MIN) {
+      var w = ensureWorker();
+      if (w) {
+        pendingReq = { id: id, text: text };
+        w.postMessage({ id: id, text: text });
+        return;
+      }
+    }
+    pendingReq = null;
+    computeOnMainThread(text, id);
+  }
+
+  function recomputeNow(text) {
+    window.__tc.inputAt = performance.now();
+    var t = typeof text === "string" ? text : getText();
+    clearTimeout(timer);
+    runCompute(t);
+  }
+
+  /* ── 상태 메시지 ───────────────────────────────────── */
+  function setStatus(msg, kind) {
+    statusEl.className = "status" + (kind ? " " + kind : "");
+    statusEl.textContent = msg || "";
+  }
+  function clearStatus() { setStatus("", ""); }
+
+  /* ── 입력 반영 + 되돌리기 ──────────────────────────── */
+  function applyText(next, opts) {
+    opts = opts || {};
+    next = next.replace(/\r\n?/g, "\n");   // 입력창이 개행을 \n으로 정규화하므로 계산도 같은 기준
+    if (opts.remember !== false) {
+      undoSnapshot = getText();
+      btnUndo.disabled = false;
+    }
+    if (fullText !== null) {
+      fullText = null;
+      window.__tc.capped = false;
+      ta.readOnly = false;
+      ta.removeAttribute("readonly");
+      ta.classList.remove("capped");
+    }
+    hideHugeNote();
+    if (!forceFull && next.length > CAP) {
+      enterSummary(next);
+    } else {
+      ta.value = next;
+      if (forceFull && next.length > CAP) showHugeNote("full", next.length);
+      recomputeNow(next);
+    }
+    if (opts.focus !== false) ta.focus();
+  }
+
+  ta.addEventListener("input", function () {
+    clearStatus();
+    if (fullText !== null) {   // 요약 표시 중 입력창이 바뀌면(프로그램적 변경 포함) 입력창 기준으로 돌아간다
+      fullText = null;
+      window.__tc.capped = false;
+      ta.readOnly = false;
+      ta.removeAttribute("readonly");
+      ta.classList.remove("capped");
+      hideHugeNote();
+    }
+    if (!forceFull && ta.value.length > CAP) {
+      var whole = ta.value;
+      enterSummary(whole);   // 동기적으로 앞부분만 남겨 큰 화면 그리기를 막는다
+      setStatus("아주 긴 글이라 화면에는 앞 " + formatter.format(CAP) + "자만 표시합니다(전체 " +
+        formatter.format(whole.length) + "자는 그대로 보관·계산).", "info");
+      return;
+    }
+    scheduleCompute();
+  });
+
+  btnUndo.addEventListener("click", function () {
+    if (undoSnapshot === null) return;
+    var previous = undoSnapshot;
+    undoSnapshot = null;
+    btnUndo.disabled = true;
+    applyText(previous, { remember: false });
+    setStatus("이전 내용으로 되돌렸습니다.", "ok");
+  });
+
+  /* 대용량: 전체 표시 ↔ 요약 표시 */
+  btnShowAll.addEventListener("click", function () {
+    var t = leaveSummary();
+    forceFull = true;
+    ta.value = t;
+    showHugeNote("full", t.length);
+    recomputeNow(t);
+    setStatus("전체 " + formatter.format(t.length) + "자를 화면에 표시합니다. 기기에 따라 잠시 느려질 수 있습니다.", "info");
+  });
+
+  btnSummary.addEventListener("click", function () {
+    forceFull = false;
+    enterSummary(getText());
+    setStatus("화면에는 앞 " + formatter.format(CAP) + "자만 표시합니다. 글자수·변환·복사는 전체 글 기준입니다.", "info");
+  });
+
+  /* ── 복사 ──────────────────────────────────────────── */
+  function legacyCopy(text) {
+    var ok = false;
+    var tmp = null;
+    try {
+      tmp = document.createElement("textarea");
+      tmp.value = text;
+      tmp.setAttribute("readonly", "readonly");
+      tmp.setAttribute("aria-hidden", "true");
+      tmp.tabIndex = -1;
+      tmp.style.cssText = "position:fixed;top:-2000px;left:-2000px;width:1px;height:1px;opacity:0";
+      document.body.appendChild(tmp);
+      tmp.select();
+      tmp.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+    } catch (e) { ok = false; }
+    if (tmp && tmp.parentNode) tmp.parentNode.removeChild(tmp);
+    return ok;
+  }
+
+  document.getElementById("btn-copy").addEventListener("click", function () {
+    var text = getText();
+    if (!text) { setStatus("복사할 내용이 없습니다. 먼저 글을 붙여넣어 주세요.", "info"); return; }
+    function done(ok) {
+      if (ok) setStatus("복사했습니다. 붙여넣을 곳에서 Ctrl+V(모바일은 길게 눌러 붙여넣기)로 붙여넣으세요.", "ok");
+      else setStatus("브라우저가 클립보드 복사를 막았습니다. 입력창을 눌러 전체 선택(Ctrl+A) 후 Ctrl+C로 복사해 주세요.", "err");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
+    } else {
+      done(legacyCopy(text));
+    }
+  });
+
+  /* ── 지우기 ────────────────────────────────────────── */
+  document.getElementById("btn-clear").addEventListener("click", function () {
+    var text = getText();
+    if (!text) { setStatus("이미 비어 있습니다.", "info"); return; }
+    undoSnapshot = text;
+    btnUndo.disabled = false;
+    forceFull = false;
+    leaveSummary();
+    hideHugeNote();
+    ta.value = "";
+    recomputeNow("");
+    setStatus("지웠습니다. 필요하면 [실행 취소]로 되돌릴 수 있습니다.", "info");
+    ta.focus();
+  });
+
+  /* ── 변환 공통 ─────────────────────────────────────── */
+  function convert(fn, okMsg) {
+    var src = getText();
+    if (!src) { setStatus("변환할 텍스트가 없습니다. 먼저 글을 붙여넣어 주세요.", "info"); return; }
+    var out;
+    try {
+      out = fn(src);
+    } catch (err) {
+      setStatus(err && err.userMessage ? err.userMessage : "변환에 실패했습니다. 입력한 원문은 그대로 두었습니다.", "err");
+      return;
+    }
+    if (out === src) {
+      setStatus("바뀐 내용이 없습니다. 이미 처리된 텍스트입니다.", "info");
+      return;
+    }
+    applyText(out, { remember: true });
+    setStatus(okMsg, "ok");
+  }
+
+  function userError(message) {
+    var e = new Error(message);
+    e.userMessage = message;
+    return e;
+  }
+
+  /* 대소문자 */
+  document.getElementById("btn-upper").addEventListener("click", function () {
+    convert(function (s) { return s.toUpperCase(); }, "모두 대문자로 바꿨습니다. 마음에 들지 않으면 [실행 취소]를 누르세요.");
+  });
+  document.getElementById("btn-lower").addEventListener("click", function () {
+    convert(function (s) { return s.toLowerCase(); }, "모두 소문자로 바꿨습니다. 마음에 들지 않으면 [실행 취소]를 누르세요.");
+  });
+  document.getElementById("btn-capitalize").addEventListener("click", function () {
+    convert(function (s) {
+      return s.replace(/(^|[.!?]\s+|\n[ \t]*)([a-z])/g, function (m, p1, p2) { return p1 + p2.toUpperCase(); });
+    }, "문장이 시작하는 첫 글자를 대문자로 바꿨습니다.");
+  });
+
+  /* 공백·줄 정리 */
+  document.getElementById("btn-tidy").addEventListener("click", function () {
+    convert(function (s) {
+      return s.replace(/\r\n?/g, "\n")
+        .replace(/[ \t\u00a0\u3000]+/g, " ")
+        .replace(/[ \t]+$/gm, "")
+        .replace(/\n{3,}/g, "\n\n")
+        .replace(/^\s+|\s+$/g, "");
+    }, "연속 공백을 한 칸으로, 겹친 빈 줄을 한 줄로 정리했습니다.");
+  });
+  document.getElementById("btn-nonl").addEventListener("click", function () {
+    convert(function (s) {
+      return s.replace(/\r\n?/g, "\n").replace(/\n+/g, " ").replace(/ {2,}/g, " ").replace(/^ +| +$/g, "");
+    }, "줄바꿈을 공백 한 칸으로 바꿔 한 줄로 합쳤습니다.");
+  });
+
+  /* URL 인코딩·디코딩 */
+  document.getElementById("btn-urlenc").addEventListener("click", function () {
+    convert(function (s) {
+      try { return encodeURIComponent(s); }
+      catch (e) {
+        throw userError("URL 인코딩에 실패했습니다. 짝이 맞지 않는 문자(잘린 이모지 등)가 섞여 있을 수 있습니다. 입력한 원문은 그대로 두었습니다. 문제가 된 부분을 지우거나 다시 입력한 뒤 시도해 주세요.");
+      }
+    }, "URL 인코딩했습니다. 주소·쿼리 값에 그대로 붙여 넣을 수 있습니다.");
+  });
+  document.getElementById("btn-urldec").addEventListener("click", function () {
+    convert(function (s) {
+      try { return decodeURIComponent(s); }
+      catch (e) {
+        throw userError("URL 디코딩에 실패했습니다. % 뒤에 16진수 두 자리가 오지 않았거나(% 단독, %G1 등) 잘못된 인코딩이 섞여 있습니다. 입력한 원문은 그대로 두었습니다. 문제가 된 % 부분을 찾아 고친 뒤 다시 눌러 주세요.");
+      }
+    }, "URL 디코딩했습니다.");
+  });
+
+  /* Base64 (UTF-8 안전) */
+  function b64encode(s) {
+    var bytes = encoder.encode(s);
+    var bin = "";
+    var CHUNK = 0x8000;
+    for (var i = 0; i < bytes.length; i += CHUNK) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
+    }
+    return btoa(bin);
+  }
+
+  function b64decode(s) {
+    var cleaned = s.replace(/\s+/g, "");
+    if (cleaned === "") throw userError("Base64 디코딩에 실패했습니다. 입력이 비어 있습니다. 인코딩된 문자열을 붙여넣은 뒤 다시 눌러 주세요.");
+    if (/[-_]/.test(cleaned)) {
+      throw userError("Base64 디코딩에 실패했습니다. - 와 _ 가 들어 있어 URL-safe Base64로 보입니다. 이 도구는 표준 Base64를 풉니다. - 를 + 로, _ 를 / 로 바꾼 뒤 다시 시도해 주세요. 입력한 원문은 그대로 두었습니다.");
+    }
+    if (!/^[A-Za-z0-9+/]*={0,2}$/.test(cleaned)) {
+      throw userError("Base64 디코딩에 실패했습니다. 쓸 수 없는 문자가 들어 있습니다(허용: A–Z a–z 0–9 + / =). 입력한 원문은 그대로 두었습니다. 암호화·압축된 데이터라면 Base64가 아닐 수 있으니 원본을 확인해 주세요.");
+    }
+    var body = cleaned.replace(/=+$/, "");
+    if (body.length % 4 === 1) {
+      throw userError("Base64 디코딩에 실패했습니다. 문자열이 중간에서 잘린 것 같습니다(길이가 4의 배수 + 1). 복사한 범위를 확인해 전체 문자열을 다시 붙여넣어 주세요. 입력한 원문은 그대로 두었습니다.");
+    }
+    while (body.length % 4 !== 0) body += "=";
+    var bin;
+    try { bin = atob(body); }
+    catch (e) {
+      throw userError("Base64 디코딩에 실패했습니다. 문자열 형식이 올바르지 않습니다. 원본을 다시 복사해 붙여넣은 뒤 시도해 주세요. 입력한 원문은 그대로 두었습니다.");
+    }
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    try {
+      return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    } catch (e2) {
+      throw userError("Base64는 풀렸지만 결과가 UTF-8 텍스트가 아닙니다(이미지·압축 파일 같은 데이터일 수 있습니다). 입력한 원문은 그대로 두었습니다. 텍스트가 맞다면 원래 인코딩(EUC-KR 등)을 확인해 주세요.");
+    }
+  }
+
+  document.getElementById("btn-b64enc").addEventListener("click", function () {
+    convert(b64encode, "Base64로 인코딩했습니다. UTF-8 기준이라 한글도 깨지지 않습니다.");
+  });
+  document.getElementById("btn-b64dec").addEventListener("click", function () {
+    convert(b64decode, "Base64를 디코딩했습니다.");
+  });
+
+  /* ── .txt 불러오기 ─────────────────────────────────── */
+  var BINARY_RE = /[\u0000-\u0008\u000e-\u001f]/;
+  var MAX_NAME = 40;
+
+  function shortName(name) {
+    if (name.length <= MAX_NAME) return name;
+    return name.slice(0, MAX_NAME - 1) + "…";
+  }
+
+  function sizeText(bytes) {
+    if (bytes < 1024) return bytes + "B";
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + "KB";
+    return (bytes / (1024 * 1024)).toFixed(1) + "MB";
+  }
+
+  function loadFile(file) {
+    loadNote.textContent = "";
+    clearStatus();
+    var name = shortName(file.name || "이름 없는 파일");
+    var dot = (file.name || "").lastIndexOf(".");
+    var ext = dot >= 0 ? file.name.slice(dot + 1).toLowerCase() : "";
+
+    if (file.size > MAX_FILE) {
+      setStatus(name + " 파일은 " + sizeText(file.size) + "로 10MB를 넘습니다. 불러올 수 없으니 메모장에서 필요한 부분만 잘라 .txt로 저장한 뒤 다시 시도해 주세요.", "err");
+      return;
+    }
+    if (ext !== "txt") {
+      setStatus("확장자가 .txt인 텍스트 파일만 불러올 수 있습니다(선택한 파일: " + name + "). 지원하지 않는 형식이면 메모장에서 .txt로 저장한 뒤 다시 시도해 주세요.", "err");
+      return;
+    }
+
+    var reader = new FileReader();
+    reader.onerror = function () {
+      setStatus(name + " 파일을 읽지 못했습니다. 파일이 다른 프로그램에서 열려 있거나 손상되었을 수 있습니다. 파일을 닫고 다시 시도해 주세요.", "err");
+    };
+    reader.onload = function () {
+      var buf = new Uint8Array(reader.result);
+      var text = null;
+      var encName = "UTF-8";
+      try {
+        text = new TextDecoder("utf-8", { fatal: true }).decode(buf);
+      } catch (e) {
+        try {
+          text = new TextDecoder("euc-kr").decode(buf);
+          encName = "EUC-KR(CP949)";
+        } catch (e2) {
+          setStatus(name + " 파일의 문자 인코딩을 확인하지 못했습니다. UTF-8 또는 EUC-KR로 저장한 .txt 파일인지 확인해 주세요.", "err");
+          return;
+        }
+      }
+      if (BINARY_RE.test(text.slice(0, 4096))) {
+        setStatus(name + " 파일에 이미지·실행 파일 같은 이진 데이터가 섞여 있어 텍스트로 열지 않았습니다. .txt 또는 UTF-8 텍스트 파일을 선택해 주세요.", "err");
+        return;
+      }
+      text = text.replace(/^\uFEFF/, "");
+      var previousLen = getText().length;
+      forceFull = false;
+      applyText(text, { remember: previousLen > 0 });
+      loadNote.textContent = name + " · " + encName + " · " + sizeText(file.size) + " 불러옴";
+      setStatus(name + " 파일을 불러왔습니다(" + encName + ", " + formatter.format(getText().length) + "자). 내용은 이 브라우저 안에서만 처리됩니다.", "ok");
+    };
+    try { reader.readAsArrayBuffer(file); }
+    catch (e) {
+      setStatus("파일을 읽는 중 문제가 생겼습니다. 브라우저를 새로고침한 뒤 다시 시도해 주세요.", "err");
+    }
+  }
+
+  document.getElementById("btn-file").addEventListener("click", function () { fileInput.click(); });
+  fileInput.addEventListener("change", function () {
+    var f = fileInput.files && fileInput.files[0];
+    fileInput.value = "";
+    if (f) loadFile(f);
+  });
+
+  /* ── 드래그 앤 드롭(입력창에 .txt 떨어뜨리기) ──────── */
+  ["dragenter", "dragover"].forEach(function (ev) {
+    ta.addEventListener(ev, function (e) { e.preventDefault(); });
+  });
+  ta.addEventListener("drop", function (e) {
+    if (!e.dataTransfer || !e.dataTransfer.files || !e.dataTransfer.files.length) return;
+    e.preventDefault();
+    loadFile(e.dataTransfer.files[0]);
+  });
+
+  /* ── 시작 ──────────────────────────────────────────── */
+  recomputeNow("");
+})();
+</script>
+</body>
+</html>

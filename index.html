@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://tool.5minutes-info.com/">
+<title>5분 정보 도구 - 설치 없이 브라우저에서 바로 쓰는 무료 웹 도구</title>
+<meta name="description" content="글자수 세기, 이미지 변환·리사이즈, PDF 합치기·분할을 회원가입·설치 없이 무료로. 입력한 파일과 글은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="5분 정보 도구">
+<meta property="og:title" content="5분 정보 도구 - 브라우저에서 바로 쓰는 무료 웹 도구">
+<meta property="og:description" content="글자수 세기, 이미지 변환, PDF 합치기·분할. 설치 없이 무료로, 입력한 내용은 서버로 전송되지 않습니다.">
+<meta property="og:url" content="https://tool.5minutes-info.com/">
+<meta name="theme-color" content="#f6f8fc">
+<style>
+:root{
+  --bg:#f6f8fc; --card:#ffffff; --ink:#0f172a; --ink2:#334155; --muted:#64748b;
+  --line:#e3e8f0; --brand:#1d4ed8; --brand-soft:#eef4ff; --accent:#0f766e; --accent-soft:#e8f6f4;
+  --radius:14px; --shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 26px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink); background:var(--bg);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--brand)}
+.wrap{max-width:1040px;margin:0 auto;padding:18px clamp(12px,3vw,22px) 56px}
+:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+.hubnav{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;
+  padding:8px 10px 8px 12px;background:rgba(255,255,255,.96);
+  border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  font-size:12.5px;font-weight:700;
+}
+.hubnav .brand{color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:900;letter-spacing:-.01em;margin-right:auto;white-space:nowrap}
+.hubnav .brand b{color:var(--brand)}
+.hubnav-links{display:flex;flex-wrap:wrap;gap:3px;min-width:0}
+.hubnav-links a,.hubnav-links span{color:var(--ink2);text-decoration:none;padding:5px 10px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.hubnav-links a:hover{background:var(--brand-soft);border-color:#d7e3ff}
+.hubnav-links span[aria-disabled="true"]{color:var(--muted);opacity:.75}
+.hero{margin:22px 0 20px}
+h1{margin:0 0 8px;font-size:clamp(24px,4.4vw,34px);letter-spacing:-.02em;line-height:1.25}
+.hero p{margin:0;color:var(--ink2);font-size:15px;max-width:66ch}
+.hero .hero-note{margin-top:8px;color:var(--muted);font-size:12.5px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin:0;padding:0;list-style:none}
+.tile{display:flex;flex-direction:column;gap:6px;height:100%;padding:16px 16px 15px;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);text-decoration:none;color:inherit}
+a.tile:hover{border-color:#c9d8ff;transform:translateY(-1px);transition:border-color .15s,transform .15s}
+.tile .t-name{font-size:16px;font-weight:900;letter-spacing:-.01em}
+.tile .t-desc{font-size:13.5px;color:var(--ink2);margin:0}
+.tile .t-foot{margin-top:auto;padding-top:8px;font-size:12px;font-weight:800;color:var(--accent)}
+.tile.soon{background:#fbfcfe}
+.tile.soon .t-name{color:var(--ink2)}
+.tile.soon .t-foot{color:var(--muted)}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:.02em}
+.badge-live{background:var(--accent-soft);color:#0b5c55}
+.badge-soon{background:#eef2f8;color:var(--muted)}
+.sec{margin:28px 0 0}
+.sec h2{margin:0 0 10px;font-size:18px;letter-spacing:-.01em}
+.sec p,.sec li{font-size:14px;color:var(--ink2)}
+.sec ul{padding-left:18px;margin:0}
+.sec li{margin:4px 0}
+.note{margin-top:18px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);font-size:13.5px;color:var(--ink2)}
+.note b{color:var(--ink)}
+footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted)}
+footer a{color:var(--muted)}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "5분 정보 도구",
+  "url": "https://tool.5minutes-info.com/",
+  "inLanguage": "ko-KR",
+  "description": "설치 없이 브라우저에서 바로 쓰는 무료 웹 도구 모음",
+  "hasPart": [
+    {
+      "@type": "WebApplication",
+      "name": "글자수 세기·텍스트 변환",
+      "url": "https://tool.5minutes-info.com/text-count/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <nav class="hubnav" aria-label="도구 목록">
+      <a class="brand" href="/">5분 정보 <b>도구</b></a>
+      <div class="hubnav-links">
+        <a href="/text-count/">글자수 세기</a>
+        <span aria-disabled="true">이미지 변환</span>
+        <span aria-disabled="true">PDF 합치기</span>
+        <span aria-disabled="true">PDF 분할</span>
+      </div>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>설치 없이, 브라우저에서 바로 쓰는 도구</h1>
+    <p>글자수 세기부터 이미지·PDF 작업까지, 회원가입 없이 무료로 쓰는 웹 도구를 모읍니다. 파일과 글은 서버로 올라가지 않고 지금 쓰는 브라우저 안에서만 처리됩니다.</p>
+    <p class="hero-note">회원가입 없이 무료 · 설치 없이 바로 · 입력 내용 서버 전송 없음</p>
+  </div>
+
+  <ul class="grid">
+    <li style="display:flex">
+      <a class="tile" href="/text-count/">
+        <span class="badge badge-live">사용 가능</span>
+        <span class="t-name">글자수 세기·텍스트 변환</span>
+        <span class="t-desc">공백 포함·제외 글자수, 단어·줄·문단 수, UTF-8 바이트를 붙여넣는 즉시 셉니다. 대소문자·공백 정리와 URL/Base64 변환도 한 화면에서.</span>
+        <span class="t-foot">바로 쓰기 →</span>
+      </a>
+    </li>
+    <li style="display:flex">
+      <div class="tile soon">
+        <span class="badge badge-soon">준비 중</span>
+        <span class="t-name">이미지 변환·리사이즈</span>
+        <span class="t-desc">JPG·PNG·WebP를 한 번에 압축하고 원하는 폭으로 줄여서 내려받는 도구입니다.</span>
+        <span class="t-foot">곧 열립니다</span>
+      </div>
+    </li>
+    <li style="display:flex">
+      <div class="tile soon">
+        <span class="badge badge-soon">준비 중</span>
+        <span class="t-name">PDF 합치기</span>
+        <span class="t-desc">여러 PDF의 순서를 정해 하나로 합치고 페이지 번호를 붙이는 도구입니다.</span>
+        <span class="t-foot">곧 열립니다</span>
+      </div>
+    </li>
+    <li style="display:flex">
+      <div class="tile soon">
+        <span class="badge badge-soon">준비 중</span>
+        <span class="t-name">PDF 분할</span>
+        <span class="t-desc">필요한 페이지만 골라내거나 일정 범위로 나눠 저장하는 도구입니다.</span>
+        <span class="t-foot">곧 열립니다</span>
+      </div>
+    </li>
+  </ul>
+
+  <section class="sec" id="about">
+    <h2>이 사이트가 하는 일</h2>
+    <ul>
+      <li><b>서버 업로드 없음.</b> 글자수 계산, 이미지 변환, PDF 병합 같은 작업은 모두 방문자의 브라우저 안에서 이뤄집니다. 원본 파일이 어딘가에 저장되지 않습니다.</li>
+      <li><b>로그인·설치 없음.</b> 앱을 깔거나 계정을 만들지 않아도 모든 도구를 바로 쓸 수 있습니다.</li>
+      <li><b>광고로 운영.</b> 도구는 무료이고, 운영 비용은 화면의 광고로 충당합니다. 결제를 요구하는 단계는 없습니다.</li>
+    </ul>
+  </section>
+
+  <p class="note"><b>도구가 더 늘어납니다.</b> 지금은 글자수 세기 한 가지이고, 이미지 변환과 PDF 도구를 차례로 열 예정입니다. 필요한 도구가 있다면 <a href="/text-count/">글자수 세기</a>를 먼저 써 보세요.</p>
+
+  <footer>
+    <span>© 2026 5분 정보 도구 · 입력한 내용은 서버로 전송되지 않습니다.</span>
+    <span><a href="/text-count/">글자수 세기</a> · <a href="/sitemap.xml">사이트맵</a></span>
+  </footer>
+</main>
+</body>
+</html>
