@@ -93,6 +93,14 @@ footer a{color:var(--muted)}
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Web",
       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}
+    },
+    {
+      "@type": "WebApplication",
+      "name": "PDF 합치기",
+      "url": "https://tool.5minutes-info.com/pdf-merge/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}
     }
   ]
 }
@@ -106,7 +114,7 @@ footer a{color:var(--muted)}
       <div class="hubnav-links">
         <a href="/text-count/">글자수 세기</a>
         <a href="/image-convert/">이미지 변환</a>
-        <span aria-disabled="true">PDF 합치기</span>
+        <a href="/pdf-merge/">PDF 합치기</a>
         <span aria-disabled="true">PDF 분할</span>
       </div>
     </nav>
@@ -136,12 +144,12 @@ footer a{color:var(--muted)}
       </a>
     </li>
     <li style="display:flex">
-      <div class="tile soon">
-        <span class="badge badge-soon">준비 중</span>
+      <a class="tile" href="/pdf-merge/">
+        <span class="badge badge-live">사용 가능</span>
         <span class="t-name">PDF 합치기</span>
-        <span class="t-desc">여러 PDF의 순서를 정해 하나로 합치고 페이지 번호를 붙이는 도구입니다.</span>
-        <span class="t-foot">곧 열립니다</span>
-      </div>
+        <span class="t-desc">여러 PDF의 순서를 바꿔 하나로 합치고 파일명을 정해 내려받습니다. 합계 100MB·500페이지·30개까지, 선택한 파일은 서버로 전송되지 않습니다.</span>
+        <span class="t-foot">바로 쓰기 →</span>
+      </a>
     </li>
     <li style="display:flex">
       <div class="tile soon">
@@ -162,11 +170,11 @@ footer a{color:var(--muted)}
     </ul>
   </section>
 
-  <p class="note"><b>도구가 더 늘어납니다.</b> 지금은 <a href="/text-count/">글자수 세기</a>와 <a href="/image-convert/">이미지 변환·리사이즈</a> 두 가지이고, PDF 도구를 차례로 열 예정입니다.</p>
+  <p class="note"><b>도구가 더 늘어납니다.</b> 지금은 <a href="/text-count/">글자수 세기</a>·<a href="/image-convert/">이미지 변환·리사이즈</a>·<a href="/pdf-merge/">PDF 합치기</a> 세 가지이고, PDF 분할을 이어서 열 예정입니다.</p>
 
   <footer>
     <span>© 2026 5분 정보 도구 · 입력한 내용은 서버로 전송되지 않습니다.</span>
-    <span><a href="/text-count/">글자수 세기</a> · <a href="/sitemap.xml">사이트맵</a></span>
+    <span><a href="/text-count/">글자수 세기</a> · <a href="/pdf-merge/">PDF 합치기</a> · <a href="/sitemap.xml">사이트맵</a></span>
   </footer>
 </main>
 </body>
