@@ -85,6 +85,14 @@ footer a{color:var(--muted)}
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Web",
       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}
+    },
+    {
+      "@type": "WebApplication",
+      "name": "이미지 변환·리사이즈",
+      "url": "https://tool.5minutes-info.com/image-convert/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Web",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}
     }
   ]
 }
@@ -97,7 +105,7 @@ footer a{color:var(--muted)}
       <a class="brand" href="/">5분 정보 <b>도구</b></a>
       <div class="hubnav-links">
         <a href="/text-count/">글자수 세기</a>
-        <span aria-disabled="true">이미지 변환</span>
+        <a href="/image-convert/">이미지 변환</a>
         <span aria-disabled="true">PDF 합치기</span>
         <span aria-disabled="true">PDF 분할</span>
       </div>
@@ -120,12 +128,12 @@ footer a{color:var(--muted)}
       </a>
     </li>
     <li style="display:flex">
-      <div class="tile soon">
-        <span class="badge badge-soon">준비 중</span>
+      <a class="tile" href="/image-convert/">
+        <span class="badge badge-live">사용 가능</span>
         <span class="t-name">이미지 변환·리사이즈</span>
-        <span class="t-desc">JPG·PNG·WebP를 한 번에 압축하고 원하는 폭으로 줄여서 내려받는 도구입니다.</span>
-        <span class="t-foot">곧 열립니다</span>
-      </div>
+        <span class="t-desc">JPG·PNG·WebP를 WebP·JPG·PNG로 바꾸고 원하는 폭으로 줄여 내려받습니다. 최대 20장을 ZIP으로 한 번에.</span>
+        <span class="t-foot">바로 쓰기 →</span>
+      </a>
     </li>
     <li style="display:flex">
       <div class="tile soon">
@@ -150,11 +158,11 @@ footer a{color:var(--muted)}
     <ul>
       <li><b>서버 업로드 없음.</b> 글자수 계산, 이미지 변환, PDF 병합 같은 작업은 모두 방문자의 브라우저 안에서 이뤄집니다. 원본 파일이 어딘가에 저장되지 않습니다.</li>
       <li><b>로그인·설치 없음.</b> 앱을 깔거나 계정을 만들지 않아도 모든 도구를 바로 쓸 수 있습니다.</li>
-      <li><b>광고로 운영.</b> 도구는 무료이고, 운영 비용은 화면의 광고로 충당합니다. 결제를 요구하는 단계는 없습니다.</li>
+      <li><b>광고 게재 예정.</b> 도구는 지금도 앞으로도 무료이고, 운영 비용은 추후 화면에 게재할 광고로 충당할 예정입니다. 현재는 광고를 싣지 않았고, 결제를 요구하는 단계는 없습니다.</li>
     </ul>
   </section>
 
-  <p class="note"><b>도구가 더 늘어납니다.</b> 지금은 글자수 세기 한 가지이고, 이미지 변환과 PDF 도구를 차례로 열 예정입니다. 필요한 도구가 있다면 <a href="/text-count/">글자수 세기</a>를 먼저 써 보세요.</p>
+  <p class="note"><b>도구가 더 늘어납니다.</b> 지금은 <a href="/text-count/">글자수 세기</a>와 <a href="/image-convert/">이미지 변환·리사이즈</a> 두 가지이고, PDF 도구를 차례로 열 예정입니다.</p>
 
   <footer>
     <span>© 2026 5분 정보 도구 · 입력한 내용은 서버로 전송되지 않습니다.</span>

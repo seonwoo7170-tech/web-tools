@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 도메인 변경 시 아래 head 상단의 도메인 문자열만 바꾸면 됩니다 (본문·내부 링크는 전부 상대경로) -->
+<link rel="canonical" href="https://tool.5minutes-info.com/image-convert/">
+<meta property="og:url" content="https://tool.5minutes-info.com/image-convert/">
+<link rel="alternate" hreflang="ko" href="https://tool.5minutes-info.com/image-convert/">
+<link rel="alternate" hreflang="x-default" href="https://tool.5minutes-info.com/image-convert/">
+<title>이미지 WebP 변환·리사이즈 무료 - 업로드 없이</title>
+<meta name="description" content="JPG·PNG·WebP 이미지를 WebP·JPG·PNG로 바꾸고 폭을 리사이즈합니다. 최대 20장을 한 번에 ZIP으로 받기. 선택한 파일은 서버로 업로드되지 않고 브라우저 안에서만 처리됩니다.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="5분 정보 도구">
+<meta property="og:title" content="이미지 WebP 변환·리사이즈 무료 - 업로드 없이">
+<meta property="og:description" content="JPG·PNG·WebP를 WebP·JPG·PNG로 변환하고 폭을 줄입니다. 최대 20장, ZIP 한 번에. 선택한 파일은 서버로 전송되지 않습니다.">
+<meta name="theme-color" content="#f6f8fc">
+<style>
+:root{
+  --bg:#f6f8fc; --card:#ffffff; --ink:#0f172a; --ink2:#334155; --muted:#64748b;
+  --line:#e3e8f0; --line2:#eef2f8; --brand:#1d4ed8; --brand-d:#1639a6; --brand-soft:#eef4ff;
+  --accent:#0f766e; --accent-soft:#e8f6f4; --danger:#b42318; --danger-soft:#fef3f2;
+  --radius:14px; --radius-sm:10px;
+  --shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 26px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink); background:var(--bg);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--brand)}
+.wrap{max-width:1040px;margin:0 auto;padding:18px clamp(12px,3vw,22px) 56px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:10px 14px;border:1px solid var(--line);border-radius:8px;z-index:50}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+
+/* ── hub navigation (상대경로 전용) ── */
+.site-head{margin:0 0 14px}
+.hubnav{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;
+  padding:8px 10px 8px 12px;background:rgba(255,255,255,.96);
+  border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  font-size:12.5px;font-weight:700;
+}
+.hubnav .brand{color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:900;letter-spacing:-.01em;margin-right:auto;white-space:nowrap}
+.hubnav .brand b{color:var(--brand)}
+.hubnav-links{display:flex;flex-wrap:wrap;gap:3px;min-width:0}
+.hubnav-links a{color:var(--ink2);text-decoration:none;padding:5px 10px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.hubnav-links a:hover{background:var(--brand-soft);border-color:#d7e3ff}
+.hubnav-links a[aria-current="page"]{background:#12315a;border-color:#12315a;color:#fff}
+
+/* ── intro ── */
+.hero{margin:6px 0 14px}
+h1{margin:0 0 6px;font-size:clamp(23px,4vw,32px);letter-spacing:-.02em;line-height:1.25}
+.hero p{margin:0;color:var(--ink2);font-size:14.5px;max-width:64ch}
+.hero .hero-note{margin-top:6px;color:var(--muted);font-size:12.5px}
+
+/* ── 광고 슬롯: 정적 배치 + 높이 예약(CLS 방지) ── */
+.ad-slot{position:static;display:block;width:100%;margin:0;padding:0;background:transparent;border:0}
+#ad-top{min-height:100px;margin:14px 0 16px}
+#ad-result{min-height:120px;margin:32px 0 8px}
+#ad-mid{min-height:250px;margin:20px 0}
+
+/* ── 도구 카드 ── */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(14px,2.4vw,20px)}
+.editor-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;margin-bottom:8px}
+.editor-head label{font-size:13.5px;font-weight:800;color:var(--ink)}
+.editor-hint{font-size:12px;color:var(--muted)}
+.privacy-line{display:flex;gap:7px;align-items:flex-start;margin:10px 0 0;font-size:12.5px;color:#3d5b46;background:var(--accent-soft);border:1px solid #cfe9e4;border-radius:10px;padding:8px 10px}
+.privacy-line b{font-weight:800}
+.privacy-line .lock{flex:0 0 auto;line-height:1.4}
+
+/* ── 파일 넣기 ── */
+.dropzone{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  text-align:center;border:2px dashed #c9d6ea;border-radius:var(--radius);
+  background:#fbfdff;padding:22px 14px;cursor:pointer;
+  transition:background .12s,border-color .12s;
+}
+.dropzone:hover{background:#f4f8ff;border-color:#a9bede}
+.dropzone.drag{border-color:var(--brand);background:var(--brand-soft)}
+.dz-icon{font-size:26px;line-height:1}
+.dz-title{font-size:14px;font-weight:800;color:var(--ink)}
+.dz-hint{font-size:12.2px;color:var(--muted);max-width:52ch}
+.dropzone .btn{margin-top:2px}
+
+/* ── 설정 ── */
+.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 18px;margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
+.sgroup{min-width:0}
+.slabel{display:block;font-size:11px;font-weight:900;letter-spacing:.02em;color:var(--muted);margin:0 0 5px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{
+  min-height:40px;padding:8px 12px;border-radius:10px;border:1px solid #d5deea;background:#fff;
+  color:var(--ink);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;line-height:1.25;
+}
+.seg button:hover{background:#f2f6fc;border-color:#b9c9de}
+.seg button[aria-pressed="true"]{background:#12315a;border-color:#12315a;color:#fff}
+.snote{margin:6px 0 0;font-size:11.8px;color:var(--muted);line-height:1.5}
+
+details.adv{margin:13px 0 0;border-top:1px dashed var(--line);padding-top:10px}
+details.adv>summary{
+  cursor:pointer;font-size:13px;font-weight:800;color:var(--ink2);list-style:none;
+  display:flex;gap:7px;align-items:center;padding:2px 0;
+}
+details.adv>summary::-webkit-details-marker{display:none}
+details.adv>summary::before{content:"⚙";font-size:14px}
+details.adv>summary::after{content:"고급 설정";font-size:11.5px;font-weight:700;color:var(--muted);margin-left:auto}
+details.adv[open]>summary::after{content:"접기"}
+.adv-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 18px;margin-top:10px}
+.field{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--ink2);font-weight:700}
+.field .unit{font-size:12px;color:var(--muted);font-weight:700}
+input[type=number]{
+  width:96px;min-height:40px;padding:7px 9px;border:1.5px solid var(--line);border-radius:9px;
+  background:#fcfdff;font-family:inherit;font-size:15px;color:var(--ink);
+}
+input[type=number]:focus{border-color:#9db9ff;background:#fff;outline:none;box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+input[type=range]{flex:1 1 100px;min-width:88px;height:36px;margin:0;accent-color:var(--brand)}
+.field-note{flex:1 1 100%;font-size:11.6px;color:var(--muted);font-weight:600}
+
+/* ── 경고·안내 ── */
+.warn{display:flex;gap:7px;align-items:flex-start;margin:12px 0 0;padding:9px 11px;border-radius:10px;background:#fff8e6;border:1px solid #f0dcae;font-size:12.8px;color:#6b4b00;font-weight:700;line-height:1.55}
+.warn .ic{flex:0 0 auto;line-height:1.4}
+.notice{margin:12px 0 0;font-size:12.8px;border-radius:10px;background:var(--danger-soft);border:1px solid #f6d4d0;color:var(--danger);padding:9px 11px;line-height:1.55}
+.notice ul{margin:6px 0 0;padding-left:18px;font-weight:600}
+.notice li+li{margin-top:3px}
+.notice b{font-weight:900}
+
+/* ── 실행 ── */
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:40px;padding:8px 12px;border-radius:10px;border:1px solid #d5deea;background:#fff;
+  color:var(--ink);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;line-height:1.25;
+  transition:background .12s,border-color .12s,transform .06s;
+}
+.btn:hover{background:#f2f6fc;border-color:#b9c9de}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-d);border-color:var(--brand-d)}
+.btn-quiet{background:#fbfcfe}
+.btn-danger{background:#fff;border-color:#e7bdb8;color:var(--danger)}
+.btn-danger:hover{background:var(--danger-soft)}
+.progress{margin:12px 0 0}
+.bar{height:10px;border-radius:999px;background:#e8eef8;overflow:hidden}
+.bar>span{display:block;height:100%;width:0;background:var(--brand);transition:width .16s}
+.prog-text{margin:6px 0 0;font-size:12.5px;color:var(--ink2);font-weight:700;font-variant-numeric:tabular-nums}
+
+/* ── 상태 메시지 ── */
+.status{margin:11px 0 0;font-size:13px;font-weight:700;line-height:1.55;padding:9px 11px;border-radius:10px;border:1px solid transparent}
+.status:empty{display:none;padding:0;border:0;margin:0}
+.status.ok{background:var(--accent-soft);border-color:#cfe9e4;color:#12564f}
+.status.err{background:var(--danger-soft);border-color:#f6d4d0;color:var(--danger)}
+.status.info{background:#f4f7fc;border-color:var(--line);color:var(--ink2)}
+
+/* ── 결과 ── */
+.sec{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(15px,2.6vw,22px);margin:16px 0}
+.sec h2{margin:0 0 10px;font-size:clamp(17px,2.6vw,20px);letter-spacing:-.015em}
+.sec h3{margin:16px 0 4px;font-size:14.5px}
+.sec p{margin:8px 0 0;font-size:13.8px;color:var(--ink2)}
+.results-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px}
+.results-sum{flex:1 1 260px;min-width:0;font-size:13.4px;color:var(--ink2);font-weight:700;font-variant-numeric:tabular-nums}
+.reslist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.res{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;background:#f8fafd;border:1px solid var(--line2);border-radius:12px;padding:9px 10px}
+.res.err{background:var(--danger-soft);border-color:#f6d4d0}
+.res.canceled{background:#fbfcfe;border-style:dashed}
+.thumb{display:block;width:64px;height:48px;object-fit:cover;border-radius:8px;background:#e8eef8;border:1px solid var(--line2)}
+.thumb.blank{visibility:hidden}
+.res-main{min-width:0}
+.res-name{font-size:13px;font-weight:800;word-break:break-all;line-height:1.4}
+.res-meta{font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums;word-break:break-word}
+.res-note{font-size:11.5px;color:#6b4b00;font-weight:700;margin-top:2px}
+.res-err{font-size:12px;color:var(--danger);font-weight:700;line-height:1.5}
+.res-dl{min-height:38px;padding:7px 12px;white-space:nowrap;text-decoration:none}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;background:#f8fafd;border:1px solid var(--line2);border-radius:12px;padding:12px 12px 12px 44px;font-size:13.4px;color:var(--ink2)}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:11px;top:11px;width:23px;height:23px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.steps b{color:var(--ink)}
+dl.crit{margin:6px 0 0;display:grid;grid-template-columns:150px minmax(0,1fr);gap:2px 14px;font-size:13.4px}
+dl.crit dt{font-weight:900;color:#0e2b4d;padding:7px 0;border-top:1px solid var(--line2)}
+dl.crit dd{margin:0;padding:7px 0;color:var(--ink2);border-top:1px solid var(--line2)}
+dl.crit dt:first-of-type,dl.crit dt:first-of-type+dd{border-top:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:#f1f4fa;border:1px solid #e3e9f3;border-radius:5px;padding:1px 4px;color:#1f3a63}
+ul.plain{margin:8px 0 0;padding-left:18px;font-size:13.6px;color:var(--ink2)}
+ul.plain li+li{margin-top:5px}
+.callout{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--accent-soft);border:1px solid #cfe9e4;font-size:13.2px;color:#12564f;font-weight:700}
+
+/* ── FAQ ── */
+.faq{margin:2px 0 0;padding:0;list-style:none}
+.faq li{border:1px solid var(--line2);border-radius:12px;background:#fbfcfe;margin:0 0 8px;overflow:hidden}
+.faq li:last-child{margin-bottom:0}
+.faq summary{cursor:pointer;padding:11px 13px;font-size:14px;font-weight:800;color:var(--ink);list-style:none;display:flex;gap:9px;align-items:flex-start}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";flex:0 0 auto;width:19px;height:19px;border-radius:6px;background:var(--brand-soft);color:var(--brand);font-size:11.5px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.faq summary:hover{background:#f3f7fd}
+.faq .a{padding:0 13px 12px 41px;font-size:13.4px;color:var(--ink2);margin:0}
+.faq details[open] summary{background:#f3f7fd}
+
+/* ── 관련 도구 ── */
+.rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin:4px 0 0}
+.rel a{display:block;text-decoration:none;color:var(--ink);background:#f8fafd;border:1px solid var(--line2);border-radius:12px;padding:11px 12px}
+.rel a:hover{background:var(--brand-soft);border-color:#d7e3ff}
+.rel b{display:block;font-size:13.8px;font-weight:900}
+.rel span{display:block;font-size:12.2px;color:var(--muted);margin-top:2px}
+
+/* ── footer ── */
+footer{margin:22px 0 0;padding:14px 2px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between}
+footer a{color:var(--muted)}
+
+@media (max-width:900px){
+  .steps{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding-top:12px}
+  .hubnav{border-radius:12px;padding:7px 8px;font-size:12px;gap:5px 8px}
+  .hubnav .brand{width:100%;margin:0 0 2px}
+  .hubnav-links a{padding:5px 8px}
+  .settings{grid-template-columns:1fr}
+  .seg button{flex:1 1 auto;min-width:calc(33% - 6px)}
+  .btn{flex:1 1 auto;min-width:calc(50% - 4px)}
+  dl.crit{grid-template-columns:1fr;gap:0}
+  dl.crit dt{padding-bottom:0;border-top:1px solid var(--line2);padding-top:8px}
+  dl.crit dd{padding-top:1px;border-top:0;padding-bottom:8px}
+  .faq .a{padding-left:13px}
+  .res{grid-template-columns:56px minmax(0,1fr)}
+  .res-dl{grid-column:1 / -1;width:100%}
+  input[type=number]{font-size:16px}
+  #ad-result{margin-top:24px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#tool">본문 바로가기</a>
+
+<header class="site-head">
+  <!-- 허브(`/`)와 `/text-count/`는 라이브라 그대로 노출한다.
+       3차 도구(`/pdf-merge/`, `/pdf-split/`)는 배포 전까지 링크를 hidden으로 숨긴다. -->
+  <nav class="hubnav" aria-label="도구 허브">
+    <a class="brand" href="../">5분 정보 <b>도구</b></a>
+    <div class="hubnav-links">
+      <a href="../">홈</a>
+      <a href="../text-count/">글자수 세기</a>
+      <a href="../image-convert/" aria-current="page">이미지 변환</a>
+      <a href="../pdf-merge/" hidden style="display:none">PDF 합치기</a>
+      <a href="../pdf-split/" hidden style="display:none">PDF 분할</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>이미지 WebP 변환·리사이즈</h1>
+    <p>JPG·PNG·WebP 사진을 WebP로 바꾸거나 폭만 줄여 용량을 다이어트하세요. 최대 20장을 한 번에 바꾸고 ZIP으로 한꺼번에 받습니다.</p>
+    <p class="hero-note">회원가입 없이 무료 · 설치 없이 브라우저에서 바로</p>
+  </div>
+
+  <div id="ad-top" class="ad-slot" aria-hidden="true"></div>
+
+  <section class="card" id="tool" aria-labelledby="tool-h">
+    <h2 id="tool-h" class="sr-only">이미지 WebP 변환과 리사이즈 도구</h2>
+
+    <div class="editor-head">
+      <label for="drop">이미지 파일</label>
+      <span class="editor-hint" id="editor-hint">끌어다 놓기 또는 아래 [이미지 선택]</span>
+    </div>
+
+    <div class="dropzone" id="drop" role="button" tabindex="0" aria-describedby="dz-hint privacy-line">
+      <span class="dz-icon" aria-hidden="true">🖼️</span>
+      <span class="dz-title">이미지를 여기에 끌어다 놓으세요</span>
+      <span class="dz-hint" id="dz-hint">JPG · PNG · WebP · 한 번에 최대 20장 · 장당 30MB·5,000만 화소까지</span>
+      <button class="btn btn-primary" id="btn-pick" type="button">이미지 선택</button>
+    </div>
+    <input type="file" id="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple class="sr-only" tabindex="-1" aria-hidden="true">
+
+    <p class="privacy-line" id="privacy-line"><span class="lock" aria-hidden="true">🔒</span><span><b>선택한 파일은 서버로 업로드되지 않고 이 기기의 브라우저 안에서만 처리됩니다.</b> 변환 결과는 내려받기 전까지 메모리에만 있고, 새로고침하면 사라집니다.</span></p>
+
+    <div class="notice" id="file-notice" role="alert" hidden></div>
+
+    <div class="settings" role="group" aria-label="변환 설정">
+      <div class="sgroup">
+        <span class="slabel" id="fmt-label">출력 형식</span>
+        <div class="seg" id="fmt" role="group" aria-labelledby="fmt-label">
+          <button type="button" data-fmt="webp" aria-pressed="true">WebP (권장)</button>
+          <button type="button" data-fmt="jpeg" aria-pressed="false">JPG</button>
+          <button type="button" data-fmt="png" aria-pressed="false">PNG</button>
+        </div>
+        <p class="snote">WebP는 같은 화질에서 용량이 가장 작습니다. JPG는 투명 배경을 흰색으로 채웁니다.</p>
+      </div>
+      <div class="sgroup">
+        <span class="slabel" id="width-label">폭(가로 크기)</span>
+        <div class="seg" id="width" role="group" aria-labelledby="width-label">
+          <button type="button" data-width="0" aria-pressed="true">원본 유지</button>
+          <button type="button" data-width="1920" aria-pressed="false">1920px</button>
+          <button type="button" data-width="1280" aria-pressed="false">1280px</button>
+          <button type="button" data-width="800" aria-pressed="false">800px</button>
+        </div>
+        <p class="snote">비율을 유지한 채 줄이며, 원본보다 크게 늘리지 않습니다.</p>
+      </div>
+    </div>
+
+    <details class="adv" id="adv">
+      <summary>고급 설정</summary>
+      <div class="adv-body">
+        <div class="field">
+          <label for="width-custom">직접 입력 폭</label>
+          <input type="number" id="width-custom" min="16" max="10000" step="1" inputmode="numeric" placeholder="예: 1600">
+          <span class="unit">px</span>
+          <span class="field-note">값을 넣으면 위의 폭 선택이 해제됩니다. 16~10,000px.</span>
+        </div>
+        <div class="field">
+          <label for="quality">품질</label>
+          <input type="range" id="quality" min="1" max="100" step="1" value="82">
+          <input type="number" id="quality-num" min="1" max="100" step="1" value="82" inputmode="numeric">
+          <span class="field-note">기본 82 · WebP·JPG에만 적용되고 PNG는 무손실입니다.</span>
+        </div>
+      </div>
+    </details>
+
+    <p class="warn" id="alpha-warn" hidden><span class="ic" aria-hidden="true">⚠️</span><span id="alpha-warn-text"></span></p>
+
+    <div class="actions" role="group" aria-label="변환 실행">
+      <button class="btn btn-primary" id="btn-convert" type="button" disabled>변환 시작</button>
+      <button class="btn btn-danger" id="btn-cancel" type="button" hidden>중단</button>
+      <button class="btn btn-quiet" id="btn-clear" type="button" disabled>목록 비우기</button>
+    </div>
+
+    <div class="progress" id="progress" hidden>
+      <div class="bar" role="progressbar" id="bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="변환 진행률"><span></span></div>
+      <p class="prog-text" id="prog-text" aria-live="polite"></p>
+    </div>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <noscript><p class="status err">이 도구는 브라우저에서 자바스크립트로 동작합니다. 자바스크립트를 켜면 이미지 변환과 내려받기를 쓸 수 있습니다.</p></noscript>
+  </section>
+
+  <section class="sec" id="results" aria-labelledby="results-h" hidden>
+    <h2 id="results-h">변환 결과</h2>
+    <div class="results-head">
+      <p class="results-sum" id="results-summary"></p>
+      <button class="btn btn-primary" id="btn-zip" type="button">전체 ZIP 다운로드</button>
+    </div>
+    <ul class="reslist" id="result-list"></ul>
+  </section>
+
+  <div id="ad-result" class="ad-slot" aria-hidden="true"></div>
+
+  <section class="sec" id="how" aria-labelledby="how-h">
+    <h2 id="how-h">사용법 3단계</h2>
+    <ol class="steps">
+      <li><b>이미지를 넣습니다.</b> 위 칸에 사진을 끌어다 놓거나 <b>[이미지 선택]</b>을 누릅니다. JPG·PNG·WebP를 한 번에 20장까지 담을 수 있습니다.</li>
+      <li><b>형식과 폭을 고릅니다.</b> 기본은 <b>WebP · 품질 82 · 원본 폭</b>입니다. 폭을 고르면 비율을 유지한 채 줄이고, 품질은 <b>[고급 설정]</b>에서 바꿉니다.</li>
+      <li><b>내려받습니다.</b> <b>[변환 시작]</b> 뒤 파일별 <b>[다운로드]</b>를 누르거나 <b>[전체 ZIP 다운로드]</b>로 한 번에 받습니다.</li>
+    </ol>
+    <p>원본 파일은 이 기기에 그대로 남습니다. 이 도구는 원본을 고치지 않고 새 파일을 만들어 내려받게 합니다.</p>
+  </section>
+
+  <div id="ad-mid" class="ad-slot" aria-hidden="true"></div>
+
+  <section class="sec" id="limits" aria-labelledby="limits-h">
+    <h2 id="limits-h">지원 범위와 제한</h2>
+    <dl class="crit">
+      <dt>지원 형식</dt>
+      <dd>JPG(JPEG)·PNG·WebP를 읽습니다. GIF·HEIC/HEIF·SVG·PDF·TIFF·BMP는 이 버전에서 지원하지 않습니다. 해당 파일은 목록에 넣지 않고 이유를 바로 알려 드립니다.</dd>
+      <dt>장수·용량</dt>
+      <dd>한 번에 <b>20장</b>, 장당 <b>30MB</b>·<b>5,000만 화소(50,000,000px)</b>, 목록 전체 합계 <b>150MB</b>까지입니다. 한도를 넘은 파일만 표시하고, 같은 목록의 나머지 파일은 그대로 변환합니다. 전체 합계를 150MB로 두는 이유는 20장×30MB(최대 600MB)를 그대로 받으면 모바일 브라우저 탭이 버티기 어렵기 때문입니다.</dd>
+      <dt>실패 표시</dt>
+      <dd>결과 목록에서 이유를 세 가지로 나눠 보여 줍니다. <b>손상 파일</b>(열리지 않거나 잘린 파일), <b>상한 초과</b>(30MB·5,000만 화소·150MB 한도), <b>처리 실패</b>(이 브라우저가 그 형식으로 저장하지 못한 경우)입니다.</dd>
+      <dt>출력 형식</dt>
+      <dd>WebP(기본)·JPG·PNG 중에서 고릅니다. 품질은 1~100이고 기본값은 82입니다. 품질은 WebP·JPG에만 적용되고 PNG는 무손실입니다.</dd>
+      <dt>리사이즈</dt>
+      <dd>폭을 원본 유지·1920px·1280px·800px 중에서 고르거나 <b>[고급 설정]</b>에서 직접 넣습니다. 높이는 원본 비율에 맞춰 계산하고, 원본보다 크게 늘리지 않습니다.</dd>
+      <dt>EXIF 방향</dt>
+      <dd>사진에 기록된 촬영 방향(Orientation)을 먼저 반영한 뒤 리사이즈·인코딩합니다. 세로로 찍은 사진이 옆으로 눕지 않습니다.</dd>
+      <dt>메타데이터</dt>
+      <dd>캔버스로 다시 인코딩하므로 EXIF·GPS·촬영 기기 정보가 결과 파일에서 제거됩니다. 위치 정보를 지우고 싶을 때 유리하지만, 남겨야 하는 촬영 정보는 함께 사라집니다.</dd>
+      <dt>투명 배경</dt>
+      <dd>WebP·PNG는 투명한 부분을 그대로 둡니다. JPG는 투명을 담지 못해 그 부분을 흰색(<code>#ffffff</code>)으로 채우고, 변환 전에 화면에서 경고합니다.</dd>
+      <dt>ZIP</dt>
+      <dd>[전체 ZIP 다운로드]는 브라우저 안에서 직접 만듭니다(압축 없이 묶기). 파일 이름은 원본 이름에 바뀐 확장자를 붙이고, 같은 이름이 있으면 <code>(1)</code>을 더합니다.</dd>
+      <dt>확인 환경</dt>
+      <dd>지금까지 확인한 환경은 리눅스 크롬(헤드리스)입니다. iOS Safari·Firefox는 아직 확인하지 못했습니다.</dd>
+    </dl>
+    <h3>선택한 파일은 어디로 가나요</h3>
+    <ul class="plain">
+      <li><b>선택한 파일은 서버로 업로드되지 않고 이 기기의 브라우저 안에서만 처리됩니다.</b> 읽기·변환·ZIP 만들기가 모두 이 브라우저 안에서 끝납니다.</li>
+      <li>변환 결과는 내려받기 전까지 메모리에만 있습니다. <b>[목록 비우기]</b>나 새로고침으로 사라지고, 원본 파일은 이 기기에 그대로 남습니다.</li>
+      <li>이 페이지에는 광고 영역이 있고, 광고가 게재되면 광고 사업자의 스크립트가 로드될 수 있습니다. 그 경우에도 선택한 이미지와 파일 이름은 광고·분석 요청에 넣지 않습니다.</li>
+      <li>브라우저 확장 프로그램이나 기기 자체의 화면 캡처처럼 이 페이지 밖에서 일어나는 일은 이 도구가 통제할 수 없습니다.</li>
+    </ul>
+    <p class="callout">용량을 급히 줄여야 할 때는 WebP·품질 82·폭 1280px 조합을 먼저 시도해 보세요. 원본보다 용량이 크게 줄어드는 경우가 많습니다.</p>
+  </section>
+
+  <section class="sec" id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <ul class="faq">
+      <li><details><summary>WebP로 바꾸면 화질이 떨어지나요?</summary><p class="a">품질 82는 눈으로 구분하기 어려운 선에서 용량을 크게 줄이는 기본값입니다. 품질을 낮출수록 용량은 더 줄지만 사진 가장자리에 계단 현상이 보일 수 있습니다. 화질을 그대로 두고 싶으면 PNG를 고르세요(무손실).</p></details></li>
+      <li><details><summary>투명한 PNG를 JPG로 바꾸면 배경이 검게 나오나요?</summary><p class="a">검게 나오지 않습니다. JPG로 변환할 때 투명한 부분을 흰색(#ffffff)으로 채우고, 변환 전에 화면에서 경고합니다. 투명 배경을 살리려면 WebP나 PNG를 고르세요.</p></details></li>
+      <li><details><summary>세로로 찍은 사진이 눕지 않나요?</summary><p class="a">눕지 않습니다. 사진에 기록된 EXIF 방향 값을 먼저 반영한 뒤 리사이즈와 인코딩을 하기 때문입니다. 결과 파일에는 방향 정보가 남지 않지만 이미 올바른 방향으로 저장됩니다.</p></details></li>
+      <li><details><summary>사진 위치(GPS) 정보도 지워지나요?</summary><p class="a">지워집니다. 결과 파일은 캔버스로 다시 인코딩해 만들어지므로 EXIF·GPS·촬영 기기 정보가 들어가지 않습니다. 원본 파일은 그대로 두니, 원본을 공유할 때는 따로 확인하세요.</p></details></li>
+      <li><details><summary>파일이 서버로 올라가나요?</summary><p class="a">아닙니다. 이미지는 이 브라우저 안에서만 읽고 변환하며, 개발 단계에서 네트워크 기록으로 서버로 나가는 요청이 0건임을 확인했습니다. ZIP 파일도 브라우저 안에서 만듭니다.</p></details></li>
+      <li><details><summary>한 번에 몇 장까지 바꿀 수 있나요?</summary><p class="a">한 번에 20장, 장당 30MB·5,000만 화소, 목록 전체 합계 150MB까지입니다. 한도를 넘은 파일만 '상한 초과'로 표시되고 나머지는 계속 변환되니, 실패한 파일만 줄이거나 다른 사진으로 바꿔 다시 시도하면 됩니다.</p></details></li>
+      <li><details><summary>휴대폰에서도 쓸 수 있나요?</summary><p class="a">같은 페이지가 모바일 화면에 맞춰 열립니다. 지금까지 확인한 환경은 리눅스 크롬(헤드리스)이고, iOS Safari·Firefox는 아직 확인하지 못했습니다.</p></details></li>
+    </ul>
+  </section>
+
+  <!-- 관련 도구: 허브·1차·2차는 라이브라 노출하고, 3차(PDF) 링크만 배포 전까지 숨긴다. -->
+  <section class="sec" id="related" aria-labelledby="related-h">
+    <h2 id="related-h">관련 도구</h2>
+    <div class="rel">
+      <a href="../"><b>도구 허브</b><span>5분 정보의 무료 도구 모음</span></a>
+      <a href="../text-count/"><b>글자수 세기</b><span>공백 포함·제외와 UTF-8 바이트</span></a>
+      <a href="../pdf-merge/" hidden style="display:none"><b>PDF 합치기</b><span>여러 PDF를 한 파일로</span></a>
+      <a href="../pdf-split/" hidden style="display:none"><b>PDF 분할</b><span>페이지 범위 추출·나눠 저장</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 5분 정보 도구 · 선택한 파일은 서버로 전송되지 않습니다.</span>
+    <span><a href="../">홈</a> · <a href="../text-count/">글자수 세기</a> · <a href="#limits">지원 범위</a> · <a href="#how">사용법</a></span>
+  </footer>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"WebP로 바꾸면 화질이 떨어지나요?","acceptedAnswer":{"@type":"Answer","text":"품질 82는 눈으로 구분하기 어려운 선에서 용량을 크게 줄이는 기본값입니다. 품질을 낮출수록 용량은 더 줄지만 사진 가장자리에 계단 현상이 보일 수 있습니다. 화질을 그대로 두고 싶으면 PNG를 고르세요(무손실)."}},
+    {"@type":"Question","name":"투명한 PNG를 JPG로 바꾸면 배경이 검게 나오나요?","acceptedAnswer":{"@type":"Answer","text":"검게 나오지 않습니다. JPG로 변환할 때 투명한 부분을 흰색(#ffffff)으로 채우고, 변환 전에 화면에서 경고합니다. 투명 배경을 살리려면 WebP나 PNG를 고르세요."}},
+    {"@type":"Question","name":"세로로 찍은 사진이 눕지 않나요?","acceptedAnswer":{"@type":"Answer","text":"눕지 않습니다. 사진에 기록된 EXIF 방향 값을 먼저 반영한 뒤 리사이즈와 인코딩을 하기 때문입니다. 결과 파일에는 방향 정보가 남지 않지만 이미 올바른 방향으로 저장됩니다."}},
+    {"@type":"Question","name":"사진 위치(GPS) 정보도 지워지나요?","acceptedAnswer":{"@type":"Answer","text":"지워집니다. 결과 파일은 캔버스로 다시 인코딩해 만들어지므로 EXIF·GPS·촬영 기기 정보가 들어가지 않습니다. 원본 파일은 그대로 두니, 원본을 공유할 때는 따로 확인하세요."}},
+    {"@type":"Question","name":"파일이 서버로 올라가나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 이미지는 이 브라우저 안에서만 읽고 변환하며, 개발 단계에서 네트워크 기록으로 서버로 나가는 요청이 0건임을 확인했습니다. ZIP 파일도 브라우저 안에서 만듭니다."}},
+    {"@type":"Question","name":"한 번에 몇 장까지 바꿀 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"한 번에 20장, 장당 30MB·5,000만 화소, 목록 전체 합계 150MB까지입니다. 한도를 넘은 파일만 '상한 초과'로 표시되고 나머지는 계속 변환되니, 실패한 파일만 줄이거나 다른 사진으로 바꿔 다시 시도하면 됩니다."}},
+    {"@type":"Question","name":"휴대폰에서도 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"같은 페이지가 모바일 화면에 맞춰 열립니다. 지금까지 확인한 환경은 리눅스 크롬(헤드리스)이고, iOS Safari·Firefox는 아직 확인하지 못했습니다."}}
+  ]
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ── 한도 ─────────────────────────────────────────── */
+  var MAX_FILES = 20;
+  var MAX_BYTES = 30 * 1024 * 1024;        // 장당 30MB
+  var MAX_PX = 50000000;                   // 장당 5,000만 화소
+  var MAX_TOTAL = 150 * 1024 * 1024;       // 목록 합계 150MB (20×30MB=600MB를 그대로 받지 않기 위한 상한)
+  var CUSTOM_MIN = 16, CUSTOM_MAX = 10000;
+
+  var FORMATS = {
+    webp: { mime: "image/webp", ext: "webp", label: "WebP" },
+    jpeg: { mime: "image/jpeg", ext: "jpg",  label: "JPG" },
+    png:  { mime: "image/png",  ext: "png",  label: "PNG" }
+  };
+
+  /* ── 요소 ─────────────────────────────────────────── */
+  var drop = document.getElementById("drop");
+  var fileInput = document.getElementById("file");
+  var btnPick = document.getElementById("btn-pick");
+  var noticeEl = document.getElementById("file-notice");
+  var fmtGroup = document.getElementById("fmt");
+  var widthGroup = document.getElementById("width");
+  var widthCustom = document.getElementById("width-custom");
+  var quality = document.getElementById("quality");
+  var qualityNum = document.getElementById("quality-num");
+  var alphaWarn = document.getElementById("alpha-warn");
+  var alphaWarnText = document.getElementById("alpha-warn-text");
+  var btnConvert = document.getElementById("btn-convert");
+  var btnCancel = document.getElementById("btn-cancel");
+  var btnClear = document.getElementById("btn-clear");
+  var progressEl = document.getElementById("progress");
+  var barEl = document.getElementById("bar");
+  var barFill = barEl.firstElementChild;
+  var progText = document.getElementById("prog-text");
+  var statusEl = document.getElementById("status");
+  var resultsSec = document.getElementById("results");
+  var resultsSum = document.getElementById("results-summary");
+  var resultList = document.getElementById("result-list");
+  var btnZip = document.getElementById("btn-zip");
+
+  /* ── 상태 ─────────────────────────────────────────── */
+  var st = {
+    fmt: "webp",
+    width: 0,
+    customWidth: 0,
+    quality: 82,
+    items: [],
+    running: false,
+    cancel: false,
+    urls: [],
+    usedNames: {},
+    runs: 0,
+    converted: 0,
+    failed: 0,
+    canceled: 0
+  };
+
+  var numberFmt = new Intl.NumberFormat("ko-KR");
+
+  /* QA 보조: 파일 내용은 담지 않고 진행 상태만 노출한다 */
+  window.__imgc = {
+    state: function () {
+      return { fmt: st.fmt, width: st.width, customWidth: st.customWidth, quality: st.quality,
+               running: st.running, items: st.items.length, urls: st.urls.length };
+    },
+    items: function () {
+      return st.items.map(function (it) {
+        return { name: it.name, size: it.size, status: it.status, error: it.error || null,
+                 cat: it.cat || null, ms: it.ms || 0, startAt: it.startAt || 0, endAt: it.endAt || 0,
+                 ow: it.ow || 0, oh: it.oh || 0, tw: it.tw || 0, th: it.th || 0,
+                 outBytes: it.out ? it.out.bytes : 0, hasAlpha: !!it.hasAlpha, note: it.note || null,
+                 decodeResized: !!it.decodeResized };
+      });
+    },
+    stats: function () {
+      return { runs: st.runs, converted: st.converted, failed: st.failed, canceled: st.canceled,
+               decodeResized: decStats.resized, decodeResizeFallback: decStats.fallback };
+    }
+  };
+
+  /* ── 공통 도우미 ──────────────────────────────────── */
+  function setStatus(msg, kind) {
+    statusEl.className = "status" + (kind ? " " + kind : "");
+    statusEl.textContent = msg || "";
+  }
+
+  function userError(message, cat) {
+    var e = new Error(message);
+    e.userMessage = message;
+    e.cat = cat || "failed";
+    return e;
+  }
+
+  function sizeText(bytes) {
+    if (bytes < 1024) return bytes + "B";
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + "KB";
+    return (bytes / (1024 * 1024)).toFixed(1) + "MB";
+  }
+
+  function pxText(n) { return numberFmt.format(n) + "px"; }
+
+  function mpText(w, h) {
+    var mp = (w * h) / 10000;
+    return numberFmt.format(Math.round(mp)) + "만 화소";
+  }
+
+  function extOf(name) {
+    var i = name.lastIndexOf(".");
+    return i >= 0 ? name.slice(i + 1).toLowerCase() : "";
+  }
+
+  function baseName(name) {
+    var i = name.lastIndexOf(".");
+    return i > 0 ? name.slice(0, i) : name;
+  }
+
+  function nextFrame() {
+    return new Promise(function (res) { setTimeout(res, 0); });
+  }
+
+  /* ── 지원 형식 판별 ───────────────────────────────── */
+  var UNSUPPORTED = {
+    gif: "GIF는 이 버전에서 지원하지 않습니다. 움직이는 GIF의 여러 장면을 정지 이미지 한 장으로 바꾸면 원본과 달라지기 때문입니다.",
+    heic: "HEIC/HEIF는 이 버전에서 지원하지 않습니다. 브라우저가 아이폰 HEIC를 직접 열지 못합니다. 사진 앱에서 JPG로 내보낸 뒤 사용해 주세요.",
+    heif: "HEIC/HEIF는 이 버전에서 지원하지 않습니다. 브라우저가 아이폰 HEIC를 직접 열지 못합니다. 사진 앱에서 JPG로 내보낸 뒤 사용해 주세요.",
+    svg: "SVG는 벡터 이미지라 화소 변환 대상이 아닙니다. PNG로 내보낸 뒤 사용해 주세요.",
+    pdf: "PDF는 문서 파일이라 이미지 변환 대상이 아닙니다.",
+    tif: "TIFF는 브라우저가 직접 열지 못해 지원하지 않습니다. JPG나 PNG로 저장한 뒤 사용해 주세요.",
+    tiff: "TIFF는 브라우저가 직접 열지 못해 지원하지 않습니다. JPG나 PNG로 저장한 뒤 사용해 주세요.",
+    bmp: "BMP는 이 버전에서 지원하지 않습니다. JPG·PNG·WebP로 저장한 뒤 사용해 주세요.",
+    avif: "AVIF는 이 버전에서 지원하지 않습니다. JPG·PNG·WebP로 저장한 뒤 사용해 주세요.",
+    psd: "PSD는 이 버전에서 지원하지 않습니다. JPG·PNG로 내보낸 뒤 사용해 주세요."
+  };
+  var OK_EXT = { jpg: 1, jpeg: 1, png: 1, webp: 1 };
+  var OK_MIME = { "image/jpeg": 1, "image/png": 1, "image/webp": 1 };
+
+  function classify(file) {
+    var ext = extOf(file.name || "");
+    var mime = (file.type || "").toLowerCase();
+    if (UNSUPPORTED[ext]) return { reason: UNSUPPORTED[ext] };
+    if (!OK_EXT[ext] && !OK_MIME[mime]) {
+      return { reason: "지원하지 않는 형식입니다. JPG(JPEG)·PNG·WebP만 변환할 수 있습니다." };
+    }
+    if (file.size > MAX_BYTES) {
+      return { reason: "상한 초과 — 장당 30MB를 넘습니다(" + sizeText(file.size) + "). 줄이거나 다른 사진을 골라 주세요." };
+    }
+    return null;
+  }
+
+  /* ── 이미지 헤더에서 가로·세로·EXIF 방향만 읽기(디코딩 전 화소 검사) ── */
+  function jpegOrientation(buf) {
+    var v = new DataView(buf), n = buf.byteLength;
+    var o = 2;
+    while (o + 10 < n) {
+      if (v.getUint8(o) !== 0xFF) { o++; continue; }
+      var marker = v.getUint8(o + 1);
+      if (marker === 0xD8 || marker === 0x01 || (marker >= 0xD0 && marker <= 0xD7)) { o += 2; continue; }
+      var len = v.getUint16(o + 2, false);
+      if (marker === 0xE1 && len > 20 &&
+          v.getUint8(o + 4) === 0x45 && v.getUint8(o + 5) === 0x78 &&
+          v.getUint8(o + 6) === 0x69 && v.getUint8(o + 7) === 0x66) {
+        var t = o + 10;                       // TIFF 헤더
+        var le = v.getUint8(t) === 0x49;
+        var ifd = v.getUint32(t + 4, le);
+        var cnt = v.getUint16(t + ifd, le);
+        for (var i = 0; i < cnt; i++) {
+          var e = t + ifd + 2 + i * 12;
+          if (e + 12 > n) break;
+          if (v.getUint16(e, le) === 0x0112) { return v.getUint16(e + 8, le) || 1; }
+        }
+        return 1;
+      }
+      if (len < 2) break;
+      o += 2 + len;
+    }
+    return 1;
+  }
+
+  function headerDims(buf, ext) {
+    var v = new DataView(buf);
+    function u8(o) { return v.getUint8(o); }
+    try {
+      if (buf.byteLength > 24 && u8(0) === 0x89 && u8(1) === 0x50 && u8(2) === 0x4E && u8(3) === 0x47) {
+        return { w: v.getUint32(16, false), h: v.getUint32(20, false), orient: 1 };
+      }
+      if (buf.byteLength > 30 && u8(0) === 0xFF && u8(1) === 0xD8) {
+        var o = 2;
+        while (o + 9 < buf.byteLength) {
+          if (u8(o) !== 0xFF) { o++; continue; }
+          var marker = u8(o + 1);
+          if (marker === 0xD8 || marker === 0x01 || (marker >= 0xD0 && marker <= 0xD7)) { o += 2; continue; }
+          var len = v.getUint16(o + 2, false);
+          var isSOF = (marker >= 0xC0 && marker <= 0xC3) || (marker >= 0xC5 && marker <= 0xC7) ||
+                      (marker >= 0xC9 && marker <= 0xCB) || (marker >= 0xCD && marker <= 0xCF);
+          if (isSOF) {
+            return { h: v.getUint16(o + 5, false), w: v.getUint16(o + 7, false), orient: jpegOrientation(buf) };
+          }
+          if (len < 2) break;
+          o += 2 + len;
+        }
+        return null;
+      }
+      if (buf.byteLength > 30 && u8(0) === 0x52 && u8(1) === 0x49 && u8(2) === 0x46 && u8(3) === 0x46 &&
+          u8(8) === 0x57 && u8(9) === 0x45 && u8(10) === 0x42 && u8(11) === 0x50) {
+        var chunk = String.fromCharCode(u8(12), u8(13), u8(14), u8(15));
+        if (chunk === "VP8X") {
+          return { w: 1 + (u8(24) | (u8(25) << 8) | (u8(26) << 16)),
+                   h: 1 + (u8(27) | (u8(28) << 8) | (u8(29) << 16)), orient: 1 };
+        }
+        if (chunk === "VP8 ") {
+          return { w: (u8(26) | (u8(27) << 8)) & 0x3FFF, h: (u8(28) | (u8(29) << 8)) & 0x3FFF, orient: 1 };
+        }
+        if (chunk === "VP8L") {
+          var b = u8(21) | (u8(22) << 8) | (u8(23) << 16) | (u8(24) << 24);
+          return { w: 1 + (b & 0x3FFF), h: 1 + ((b >> 14) & 0x3FFF), orient: 1 };
+        }
+      }
+    } catch (e) { /* 헤더를 못 읽으면 디코딩 뒤 화소 검사로 넘어간다 */ }
+    return null;
+  }
+
+  function readHeader(file) {
+    return new Promise(function (res) {
+      try {
+        var blob = file.slice(0, 65536);
+        var r = new FileReader();
+        r.onload = function () {
+          try { res(headerDims(r.result, extOf(file.name || ""))); } catch (e) { res(null); }
+        };
+        r.onerror = function () { res(null); };
+        r.readAsArrayBuffer(blob);
+      } catch (e) { res(null); }
+    });
+  }
+
+  /* ── 디코딩 (EXIF 방향 반영 + 디코딩 때 축소 요청 + 폴백) ── */
+  var decStats = { resized: 0, fallback: 0 };
+
+  function decodeImage(file, req) {
+    return new Promise(function (resolve, reject) {
+      var settled = false;
+      function ok(src, w, h, close, url, resized) {
+        if (settled) return;
+        settled = true;
+        resolve({ src: src, w: w, h: h, close: close, url: url, resized: !!resized });
+      }
+      function fail() {
+        if (settled) return;
+        settled = true;
+        reject(userError("손상 파일 — 파일을 열지 못했습니다. 파일이 손상되었거나 이 브라우저가 읽을 수 없는 형식입니다.", "corrupt"));
+      }
+      function closeOf(bm) { return function () { try { bm.close(); } catch (e) {} }; }
+      function fallbackImg() {
+        var url;
+        try { url = URL.createObjectURL(file); } catch (e) { fail(); return; }
+        var img = new Image();
+        img.onload = function () {
+          ok(img, img.naturalWidth || img.width, img.naturalHeight || img.height, null, url, false);
+        };
+        img.onerror = function () {
+          try { URL.revokeObjectURL(url); } catch (e) {}
+          fail();
+        };
+        img.src = url;
+      }
+      function plainBitmap() {
+        createImageBitmap(file, { imageOrientation: "from-image" }).then(function (bm) {
+          ok(bm, bm.width, bm.height, closeOf(bm), null, false);
+        }, fallbackImg);
+      }
+      if (typeof createImageBitmap !== "function") { fallbackImg(); return; }
+      if (!req) { plainBitmap(); return; }
+      // 디코딩과 동시에 줄이면 원본 크기 비트맵을 메모리에 들고 있지 않게 된다
+      var p = null;
+      try {
+        p = createImageBitmap(file, { imageOrientation: "from-image",
+          resizeWidth: req.w, resizeHeight: req.h, resizeQuality: "high" });
+      } catch (e) { p = null; }
+      if (!p || typeof p.then !== "function") { plainBitmap(); return; }
+      p.then(function (bm) {
+        if (bm && bm.width === req.w && bm.height === req.h) {
+          decStats.resized++;
+          ok(bm, bm.width, bm.height, closeOf(bm), null, true);
+          return;
+        }
+        try { if (bm) bm.close(); } catch (e) {}
+        decStats.fallback++;
+        plainBitmap();
+      }, function () { plainBitmap(); });
+    });
+  }
+
+  function toBlobSafe(canvas, mime, q) {
+    return new Promise(function (res) {
+      var done = false;
+      var timer = setTimeout(function () { if (!done) { done = true; res(null); } }, 20000);
+      try {
+        canvas.toBlob(function (b) {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          res(b);
+        }, mime, q / 100);
+      } catch (e) {
+        if (!done) { done = true; clearTimeout(timer); res(null); }
+      }
+    });
+  }
+
+  function hasTransparency(src) {
+    var c = document.createElement("canvas");
+    c.width = 48; c.height = 48;
+    try {
+      var cx = c.getContext("2d");
+      cx.clearRect(0, 0, 48, 48);
+      cx.drawImage(src, 0, 0, 48, 48);
+      var data = cx.getImageData(0, 0, 48, 48).data;
+      for (var i = 3; i < data.length; i += 4) {
+        if (data[i] < 250) return true;
+      }
+      return false;
+    } catch (e) {
+      return false;
+    } finally {
+      c.width = c.height = 0;
+    }
+  }
+
+  function targetWidth() {
+    if (st.customWidth > 0) return st.customWidth;
+    return st.width > 0 ? st.width : 0;
+  }
+
+  function uniqueName(base, ext) {
+    var name = base + "." + ext;
+    if (!st.usedNames[name]) { st.usedNames[name] = 1; return name; }
+    var n = 1;
+    while (st.usedNames[base + "(" + n + ")." + ext]) n++;
+    name = base + "(" + n + ")." + ext;
+    st.usedNames[name] = 1;
+    return name;
+  }
+
+  async function convertOne(it) {
+    var file = it.file;
+    var pre = await readHeader(file);
+    if (pre && pre.w * pre.h > MAX_PX) {
+      throw userError("상한 초과 — " + mpText(pre.w, pre.h) + "(" + pre.w + "×" + pre.h + ")로 한 장 한도 5,000만 화소를 넘습니다. 줄이거나 다른 사진을 골라 주세요.", "limit");
+    }
+    var dec = null, canvas = null, ctx = null;
+    try {
+      /* 축소가 필요하면 디코딩할 때 바로 줄인다(원본 크기 캔버스를 만들지 않는다).
+         EXIF 방향이 90° 돌아가는 파일은 요청 크기가 뒤집힐 수 있어 일반 디코딩으로 간다. */
+      var reqWanted = null;
+      var tw0 = targetWidth();
+      var oriented = pre && pre.orient >= 5;
+      if (pre && pre.w > 0 && pre.h > 0 && tw0 > 0 && tw0 < pre.w && !oriented) {
+        var rf = tw0 / pre.w;
+        reqWanted = { w: Math.max(1, Math.round(pre.w * rf)), h: Math.max(1, Math.round(pre.h * rf)) };
+      }
+      dec = await decodeImage(file, reqWanted);
+      var ow = dec.w, oh = dec.h;
+
+      if (!ow || !oh) throw userError("손상 파일 — 이미지 크기를 읽지 못했습니다. 파일이 잘렸을 수 있습니다.", "corrupt");
+      if (ow * oh > MAX_PX) {
+        throw userError("상한 초과 — " + mpText(ow, oh) + "(" + ow + "×" + oh + ")로 한 장 한도 5,000만 화소를 넘습니다. 줄이거나 다른 사진을 골라 주세요.", "limit");
+      }
+
+      var scale = (tw0 > 0 && tw0 < ow) ? tw0 / ow : 1;
+      var tw = Math.max(1, Math.round(ow * scale));
+      var th = Math.max(1, Math.round(oh * scale));
+      var alpha = hasTransparency(dec.src);
+      var fo = FORMATS[st.fmt];
+
+      canvas = document.createElement("canvas");
+      canvas.width = tw; canvas.height = th;      // 항상 목표 크기 — 원본 크기 중간 캔버스 없음
+      ctx = canvas.getContext("2d");
+      if (!ctx) throw userError("처리 실패 — 이 브라우저에서 캔버스를 만들지 못했습니다. 새로고침한 뒤 다시 시도해 주세요.", "failed");
+      ctx.imageSmoothingEnabled = true;
+      if ("imageSmoothingQuality" in ctx) ctx.imageSmoothingQuality = "high";
+      if (st.fmt === "jpeg") {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, tw, th);
+      }
+      ctx.drawImage(dec.src, 0, 0, tw, th);
+
+      var blob = await toBlobSafe(canvas, fo.mime, st.quality);
+      if (!blob) throw userError("처리 실패 — 이 형식으로 저장하지 못했습니다. 다른 출력 형식을 골라 다시 시도해 주세요.", "failed");
+
+      it.ow = ow; it.oh = oh; it.tw = tw; it.th = th;
+      it.hasAlpha = alpha;
+      it.decodeResized = !!dec.resized;
+      it.dropped = false;
+      var blobType = (blob.type || "").toLowerCase();
+      if (blobType && blobType !== fo.mime) {
+        it.dropped = true;
+        it.note = "이 브라우저가 " + fo.label + " 저장을 지원하지 않아 " +
+          (blobType === "image/png" ? "PNG" : blobType) + "로 저장했습니다.";
+      }
+      if (st.fmt === "jpeg" && alpha) {
+        it.note = "투명 배경 → 흰색(#ffffff) 채움";
+      }
+      var url = URL.createObjectURL(blob);
+      st.urls.push(url);
+      it.out = { blob: blob, url: url, bytes: blob.size, ext: fo.ext };
+      it.outName = uniqueName(baseName(it.name), fo.ext);
+    } finally {
+      /* 성공·오류·중단 어느 경우에도 이 장의 비트맵·캔버스를 즉시 놓는다 */
+      try {
+        if (dec) {
+          if (dec.close) dec.close();
+          else if (dec.url) URL.revokeObjectURL(dec.url);
+        }
+      } catch (e) {}
+      try {
+        if (canvas) { canvas.width = 0; canvas.height = 0; }
+      } catch (e) {}
+      dec = null; canvas = null; ctx = null;
+    }
+  }
+
+  /* ── 화면 그리기 ─────────────────────────────────── */
+  function syncAlphaWarn() {
+    var anyAlpha = st.items.some(function (it) { return it.hasAlpha; });
+    if (st.fmt === "jpeg") {
+      alphaWarnText.textContent = "JPG는 투명 배경을 담지 못해 투명한 부분이 흰색(#ffffff)으로 채워집니다. 투명을 그대로 살리려면 WebP나 PNG를 고르세요.";
+      alphaWarn.hidden = false;
+    } else if (anyAlpha) {
+      alphaWarnText.textContent = "투명 배경이 있는 이미지가 있습니다. 지금은 " + FORMATS[st.fmt].label +
+        "라 투명이 그대로 유지되지만, JPG로 바꾸면 투명한 부분이 흰색(#ffffff)으로 채워집니다.";
+      alphaWarn.hidden = false;
+    } else {
+      alphaWarn.hidden = true;
+      alphaWarnText.textContent = "";
+    }
+  }
+
+  function syncButtons() {
+    var has = st.items.length > 0;
+    btnConvert.disabled = !has || st.running;
+    btnClear.disabled = !has || st.running;
+    btnCancel.hidden = !st.running;
+    btnCancel.disabled = !st.running;
+    var anyDone = st.items.some(function (it) { return it.status === "done"; });
+    if (has && anyDone && !st.running) btnConvert.textContent = "다시 변환";
+    else btnConvert.textContent = "변환 시작";
+    fileInput.disabled = st.running;
+    btnPick.disabled = st.running;
+    drop.setAttribute("aria-disabled", st.running ? "true" : "false");
+  }
+
+  function syncFmtButtons() {
+    Array.prototype.forEach.call(fmtGroup.querySelectorAll("button"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-fmt") === st.fmt ? "true" : "false");
+    });
+  }
+
+  function syncWidthButtons() {
+    Array.prototype.forEach.call(widthGroup.querySelectorAll("button"), function (b) {
+      var w = Number(b.getAttribute("data-width"));
+      var on = st.customWidth > 0 ? false : (w === st.width);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function revokeAll() {
+    for (var i = 0; i < st.urls.length; i++) {
+      try { URL.revokeObjectURL(st.urls[i]); } catch (e) {}
+    }
+    st.urls = [];
+  }
+
+  function resetItems(keepStatus) {
+    st.items.forEach(function (it) {
+      if (it.out) { try { it.out.blob = null; } catch (e) {} }
+      it.out = null;
+    });
+    revokeAll();
+    st.items = [];
+    st.usedNames = {};
+    resultList.textContent = "";
+    resultsSec.hidden = true;
+    resultsSum.textContent = "";
+    progressEl.hidden = true;
+    barFill.style.width = "0%";
+    barEl.setAttribute("aria-valuenow", "0");
+    progText.textContent = "";
+    if (!keepStatus) setStatus("", "");
+    syncAlphaWarn();
+    syncButtons();
+  }
+
+  function resultRow(it) {
+    var li = document.createElement("li");
+    li.className = "res";
+    var img = document.createElement("img");
+    img.className = "thumb";
+    img.alt = "";
+    img.loading = "lazy";
+    if (it.out && it.out.url) img.src = it.out.url; else img.className = "thumb blank";
+    li.appendChild(img);
+
+    var main = document.createElement("div");
+    main.className = "res-main";
+    var nm = document.createElement("div");
+    nm.className = "res-name";
+    nm.textContent = it.out && it.outName ? it.outName : it.name;
+    main.appendChild(nm);
+
+    var meta = document.createElement("div");
+    meta.className = "res-meta";
+
+    if (it.status === "done" && it.out) {
+      var pct = it.size > 0 ? Math.round((1 - it.out.bytes / it.size) * 100) : 0;
+      meta.textContent = it.ow + "×" + it.oh + " → " + it.tw + "×" + it.th + " · " +
+        sizeText(it.size) + " → " + sizeText(it.out.bytes) + " · " +
+        (pct >= 0 ? pct + "% 감소" : Math.abs(pct) + "% 증가");
+      main.appendChild(meta);
+      var note = document.createElement("div");
+      note.className = "res-note";
+      note.textContent = it.note || "";
+      if (!it.note) note.hidden = true;
+      main.appendChild(note);
+
+      var a = document.createElement("a");
+      a.className = "btn res-dl";
+      a.href = it.out.url;
+      a.setAttribute("download", it.outName);
+      a.textContent = "다운로드";
+      li.appendChild(main);
+      li.appendChild(a);
+      return li;
+    }
+
+    li.className = "res " + (it.status === "error" ? "err" : "canceled");
+    var err = document.createElement("div");
+    err.className = "res-err";
+    if (it.status === "error") {
+      meta.textContent = sizeText(it.size);
+      main.appendChild(meta);
+      err.textContent = it.error || "변환하지 못했습니다.";
+    } else if (it.status === "canceled") {
+      meta.textContent = sizeText(it.size);
+      main.appendChild(meta);
+      err.textContent = "중단했습니다. 이 파일은 변환하지 않았습니다.";
+    } else {
+      meta.textContent = sizeText(it.size) + " · 기다리는 중";
+      main.appendChild(meta);
+      err.textContent = "";
+    }
+    main.appendChild(err);
+    li.appendChild(main);
+    return li;
+  }
+
+  function renderResults() {
+    resultList.textContent = "";
+    var shown = st.items.filter(function (it) {
+      return it.status === "done" || it.status === "error" || it.status === "canceled";
+    });
+    if (!shown.length) { resultsSec.hidden = true; return; }
+    var frag = document.createDocumentFragment();
+    shown.forEach(function (it) { frag.appendChild(resultRow(it)); });
+    resultList.appendChild(frag);
+    resultsSec.hidden = false;
+
+    var ok = st.items.filter(function (it) { return it.status === "done"; });
+    var inSum = 0, outSum = 0;
+    ok.forEach(function (it) { inSum += it.size; outSum += it.out.bytes; });
+    var pct = inSum > 0 ? Math.round((1 - outSum / inSum) * 100) : 0;
+    var txt = ok.length + "장 변환 완료";
+    if (ok.length && inSum > 0) {
+      txt += " · 원본 " + sizeText(inSum) + " → 결과 " + sizeText(outSum) + " (" + pct + "% 감소)";
+    }
+    var errCount = st.items.filter(function (it) { return it.status === "error"; }).length;
+    if (errCount) txt += " · 실패 " + errCount + "장";
+    resultsSum.textContent = txt;
+    btnZip.disabled = ok.length === 0;
+  }
+
+  function showNotice(rejected, skippedCount, acceptedCount) {
+    if (!rejected.length && !skippedCount) {
+      noticeEl.hidden = true;
+      noticeEl.textContent = "";
+      return;
+    }
+    noticeEl.textContent = "";
+    var head = document.createElement("div");
+    var bits = [];
+    if (rejected.length) bits.push(rejected.length + "개 파일은 넣지 않았습니다");
+    if (skippedCount) bits.push("20장까지만 담아 " + skippedCount + "장은 제외했습니다");
+    head.innerHTML = "<b>" + bits.join(" · ") + "</b>";
+    noticeEl.appendChild(head);
+    if (rejected.length) {
+      var ul = document.createElement("ul");
+      rejected.forEach(function (r) {
+        var li = document.createElement("li");
+        li.textContent = r.name + " — " + r.reason;
+        ul.appendChild(li);
+      });
+      noticeEl.appendChild(ul);
+    }
+    noticeEl.hidden = false;
+  }
+
+  /* ── 파일 받기(선택·드롭) ─────────────────────────── */
+  function takeFiles(list) {
+    if (st.running) {
+      setStatus("변환이 끝난 뒤에 파일을 바꿔 주세요.", "info");
+      return;
+    }
+    var files = Array.prototype.slice.call(list || []);
+    if (!files.length) return;
+
+    var accepted = [], rejected = [], totalBytes = 0;
+    files.forEach(function (f) {
+      var r = classify(f);
+      if (r) {
+        rejected.push({ name: f.name || "(이름 없는 파일)", reason: r.reason });
+        return;
+      }
+      if (totalBytes + f.size > MAX_TOTAL) {
+        rejected.push({ name: f.name || "(이름 없는 파일)",
+          reason: "상한 초과 — 목록 전체 합계 150MB를 넘어 뺐습니다(지금까지 " + sizeText(totalBytes) + "). 장수를 줄이거나 작은 파일부터 골라 주세요." });
+        return;
+      }
+      totalBytes += f.size;
+      accepted.push(f);
+    });
+    var skipped = 0;
+    if (accepted.length > MAX_FILES) {
+      skipped = accepted.length - MAX_FILES;
+      accepted = accepted.slice(0, MAX_FILES);
+      totalBytes = accepted.reduce(function (a, f) { return a + f.size; }, 0);
+    }
+
+    resetItems(true);
+    accepted.forEach(function (f) {
+      st.items.push({ file: f, name: f.name || "(이름 없는 파일)", size: f.size, status: "pending",
+                      error: null, out: null, outName: null, note: null });
+    });
+
+    showNotice(rejected, skipped, accepted.length);
+    syncButtons();
+    syncAlphaWarn();
+
+    if (!accepted.length) {
+      setStatus("변환할 수 있는 파일이 없습니다. JPG·PNG·WebP 파일을 골라 주세요.", "err");
+      return;
+    }
+    var msg = accepted.length + "장(합계 " + sizeText(totalBytes) + ")을 담았습니다. [변환 시작]을 누르면 이 브라우저 안에서 변환합니다.";
+    if (rejected.length) msg += " 넣지 못한 파일은 위 안내를 확인하세요.";
+    setStatus(msg, "ok");
+  }
+
+  /* ── 변환 실행 ───────────────────────────────────── */
+  function setBusy(on) {
+    st.running = on;
+    syncButtons();
+  }
+
+  function updateProgress(done, total, name) {
+    var pct = total ? Math.round((done / total) * 100) : 0;
+    barFill.style.width = pct + "%";
+    barEl.setAttribute("aria-valuenow", String(pct));
+    var txt = total + "장 중 " + done + "장 완료";
+    if (done < total && name) txt += " · " + name + " 변환 중";
+    progText.textContent = txt;
+  }
+
+  async function runBatch() {
+    if (st.running || !st.items.length) return;
+    st.usedNames = {};
+    revokeAll();
+    st.items.forEach(function (it) {
+      it.status = "pending"; it.error = null; it.out = null; it.outName = null; it.note = null;
+      it.cat = null; it.startAt = 0; it.endAt = 0; it.ms = 0; it.decodeResized = false;
+      it.ow = it.oh = it.tw = it.th = 0;
+    });
+    resultList.textContent = "";
+    resultsSec.hidden = true;
+    st.cancel = false;
+    setBusy(true);
+    progressEl.hidden = false;
+    updateProgress(0, st.items.length, st.items[0].name);
+    setStatus("변환을 시작했습니다. 파일은 이 브라우저 밖으로 나가지 않습니다.", "info");
+
+    var total = st.items.length, ok = 0, bad = 0, stopped = false;
+    for (var i = 0; i < st.items.length; i++) {
+      if (st.cancel) { stopped = true; break; }
+      var it = st.items[i];
+      updateProgress(i, total, it.name);
+      it.startAt = performance.now();
+      try {
+        await convertOne(it);
+        it.status = "done";
+        ok++;
+      } catch (e) {
+        it.status = "error";
+        it.cat = (e && e.cat) ? e.cat : "failed";
+        it.error = (e && e.userMessage) ? e.userMessage
+          : "처리 실패 — 변환하지 못했습니다. 다른 출력 형식을 골라 다시 시도해 주세요.";
+        bad++;
+      }
+      it.endAt = performance.now();
+      it.ms = Math.round(it.endAt - it.startAt);
+      renderResults();
+      updateProgress(i + 1, total, st.items[i + 1] ? st.items[i + 1].name : "");
+      await nextFrame();   // 메인 스레드에 양보 — 진행률·중단 입력이 처리된다
+    }
+    updateProgress(ok + bad, total, "");
+
+    if (stopped) {
+      for (var j = 0; j < st.items.length; j++) {
+        if (st.items[j].status === "pending") { st.items[j].status = "canceled"; st.canceled++; }
+      }
+    }
+    st.runs++;
+    st.converted += ok;
+    st.failed += bad;
+    setBusy(false);
+    progressEl.hidden = true;
+    renderResults();
+    syncAlphaWarn();
+
+    if (stopped) {
+      setStatus("중단했습니다. 변환된 " + ok + "장은 그대로 내려받을 수 있습니다.", "info");
+    } else if (!ok && bad) {
+      setStatus("모든 파일을 변환하지 못했습니다. 위 결과에서 파일별 이유를 확인하세요.", "err");
+    } else if (bad) {
+      setStatus(ok + "장을 변환했습니다. " + bad + "장은 오류로 표시했으니 위 결과를 확인하세요.", "ok");
+    } else {
+      setStatus(ok + "장을 모두 변환했습니다. 파일별 [다운로드] 또는 [전체 ZIP 다운로드]로 받으세요.", "ok");
+    }
+  }
+
+  /* ── ZIP 만들기(순수 JS, STORE + CRC32) ───────────── */
+  var CRC_TABLE = (function () {
+    var t = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+
+  function crc32(u8) {
+    var c = 0xFFFFFFFF;
+    for (var i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function utf8Bytes(str) {
+    var out = [], i, code;
+    for (i = 0; i < str.length; i++) {
+      code = str.charCodeAt(i);
+      if (code < 0x80) out.push(code);
+      else if (code < 0x800) out.push(0xC0 | (code >> 6), 0x80 | (code & 63));
+      else if (code >= 0xD800 && code <= 0xDBFF && i + 1 < str.length) {
+        var next = str.charCodeAt(++i);
+        var cp = 0x10000 + ((code - 0xD800) << 10) + (next - 0xDC00);
+        out.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      } else out.push(0xE0 | (code >> 12), 0x80 | ((code >> 6) & 63), 0x80 | (code & 63));
+    }
+    return new Uint8Array(out);
+  }
+
+  function makeZip(entries) {
+    return new Promise(function (resolve, reject) {
+      var datas = new Array(entries.length);
+      var pending = entries.length;
+      if (!pending) { resolve(null); return; }
+      entries.forEach(function (e, idx) {
+        e.blob.arrayBuffer().then(function (buf) {
+          datas[idx] = new Uint8Array(buf);
+          if (--pending === 0) build();
+        }, function () { reject(new Error("read")); });
+      });
+
+      function build() {
+        var d = new Date();
+        var dosTime = ((d.getHours() & 31) << 11) | ((d.getMinutes() & 63) << 5) | ((d.getSeconds() / 2) & 31);
+        var dosDate = (((d.getFullYear() - 1980) & 127) << 9) | (((d.getMonth() + 1) & 15) << 5) | (d.getDate() & 31);
+        var parts = [], central = [], offset = 0;
+        for (var i = 0; i < entries.length; i++) {
+          var nameBytes = utf8Bytes(entries[i].name);
+          var data = datas[i];
+          var crc = crc32(data);
+          var lh = new Uint8Array(30 + nameBytes.length);
+          var lv = new DataView(lh.buffer);
+          lv.setUint32(0, 0x04034b50, true);
+          lv.setUint16(4, 20, true);
+          lv.setUint16(6, 0x0800, true);
+          lv.setUint16(8, 0, true);
+          lv.setUint16(10, dosTime, true);
+          lv.setUint16(12, dosDate, true);
+          lv.setUint32(14, crc, true);
+          lv.setUint32(18, data.length, true);
+          lv.setUint32(22, data.length, true);
+          lv.setUint16(26, nameBytes.length, true);
+          lv.setUint16(28, 0, true);
+          lh.set(nameBytes, 30);
+          parts.push(lh, data);
+
+          var ch = new Uint8Array(46 + nameBytes.length);
+          var cv = new DataView(ch.buffer);
+          cv.setUint32(0, 0x02014b50, true);
+          cv.setUint16(4, 20, true);
+          cv.setUint16(6, 20, true);
+          cv.setUint16(8, 0x0800, true);
+          cv.setUint16(10, 0, true);
+          cv.setUint16(12, dosTime, true);
+          cv.setUint16(14, dosDate, true);
+          cv.setUint32(16, crc, true);
+          cv.setUint32(20, data.length, true);
+          cv.setUint32(24, data.length, true);
+          cv.setUint16(28, nameBytes.length, true);
+          cv.setUint16(30, 0, true);
+          cv.setUint16(32, 0, true);
+          cv.setUint16(34, 0, true);
+          cv.setUint16(36, 0, true);
+          cv.setUint32(38, 0, true);
+          cv.setUint32(42, offset, true);
+          ch.set(nameBytes, 46);
+          central.push(ch);
+
+          offset += lh.length + data.length;
+        }
+        var cdSize = 0;
+        for (var c = 0; c < central.length; c++) cdSize += central[c].length;
+        var eocd = new Uint8Array(22);
+        var ev = new DataView(eocd.buffer);
+        ev.setUint32(0, 0x06054b50, true);
+        ev.setUint16(8, entries.length, true);
+        ev.setUint16(10, entries.length, true);
+        ev.setUint32(12, cdSize, true);
+        ev.setUint32(16, offset, true);
+        resolve(new Blob(parts.concat(central, [eocd]), { type: "application/zip" }));
+      }
+    });
+  }
+
+  function saveBlob(blob, name, revoke) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.setAttribute("download", name);
+    a.rel = "noopener";
+    a.style.position = "fixed";
+    a.style.left = "-2000px";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      if (a.parentNode) a.parentNode.removeChild(a);
+      if (revoke) { try { URL.revokeObjectURL(url); } catch (e) {} }
+    }, 4000);
+    return url;
+  }
+
+  async function downloadZip() {
+    var ok = st.items.filter(function (it) { return it.status === "done" && it.out; });
+    if (!ok.length) { setStatus("먼저 변환을 마쳐 주세요. ZIP으로 묶을 결과가 없습니다.", "info"); return; }
+    btnZip.disabled = true;
+    var prev = btnZip.textContent;
+    btnZip.textContent = "ZIP 만드는 중…";
+    try {
+      var blob = await makeZip(ok.map(function (it) { return { name: it.outName, blob: it.out.blob }; }));
+      if (!blob) throw new Error("empty");
+      saveBlob(blob, "image-convert-" + ok.length + ".zip", true);
+      setStatus(ok.length + "장을 ZIP 한 파일(" + sizeText(blob.size) + ")로 묶어 내려받기를 시작했습니다.", "ok");
+    } catch (e) {
+      setStatus("ZIP을 만들지 못했습니다(처리 실패). 이미 변환된 " + ok.length +
+        "장은 위 결과의 [다운로드]로 그대로 받을 수 있습니다.", "err");
+    } finally {
+      btnZip.textContent = prev;
+      btnZip.disabled = st.items.filter(function (it) { return it.status === "done"; }).length === 0;
+    }
+  }
+
+  /* ── 설정 이벤트 ─────────────────────────────────── */
+  fmtGroup.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button[data-fmt]") : null;
+    if (!b) return;
+    var f = b.getAttribute("data-fmt");
+    if (!FORMATS[f] || st.running) return;
+    st.fmt = f;
+    syncFmtButtons();
+    syncAlphaWarn();
+    if (st.runs > 0) setStatus("출력 형식을 " + FORMATS[f].label + "로 바꿨습니다. [다시 변환]을 누르면 결과를 새로 만듭니다.", "info");
+  });
+
+  widthGroup.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button[data-width]") : null;
+    if (!b || st.running) return;
+    st.width = Number(b.getAttribute("data-width"));
+    st.customWidth = 0;
+    widthCustom.value = "";
+    syncWidthButtons();
+    if (st.runs > 0) setStatus("폭 설정을 바꿨습니다. [다시 변환]을 누르면 결과를 새로 만듭니다.", "info");
+  });
+
+  widthCustom.addEventListener("input", function () {
+    var raw = widthCustom.value.trim();
+    if (raw === "") { st.customWidth = 0; syncWidthButtons(); return; }
+    var v = Number(raw);
+    if (!isFinite(v)) { st.customWidth = 0; return; }
+    v = Math.round(v);
+    if (v < CUSTOM_MIN) v = CUSTOM_MIN;
+    if (v > CUSTOM_MAX) v = CUSTOM_MAX;
+    st.customWidth = v;
+    st.width = 0;
+    syncWidthButtons();
+    if (st.runs > 0) setStatus("폭을 " + v + "px로 바꿨습니다. [다시 변환]을 누르면 결과를 새로 만듭니다.", "info");
+  });
+
+  widthCustom.addEventListener("blur", function () {
+    if (st.customWidth > 0) widthCustom.value = String(st.customWidth);
+  });
+
+  quality.addEventListener("input", function () {
+    var v = Number(quality.value);
+    if (!isFinite(v)) return;
+    st.quality = v;
+    qualityNum.value = String(v);
+  });
+
+  qualityNum.addEventListener("input", function () {
+    var v = Number(qualityNum.value);
+    if (!isFinite(v) || qualityNum.value === "") return;
+    v = Math.min(100, Math.max(1, Math.round(v)));
+    st.quality = v;
+    quality.value = String(v);
+  });
+
+  qualityNum.addEventListener("blur", function () { qualityNum.value = String(st.quality); });
+
+  /* ── 실행·취소·비우기 ────────────────────────────── */
+  btnConvert.addEventListener("click", function () { runBatch(); });
+  btnCancel.addEventListener("click", function () {
+    if (!st.running) return;
+    st.cancel = true;
+    btnCancel.disabled = true;
+    setStatus("중단하는 중입니다. 지금 변환 중인 파일이 끝나면 멈춥니다.", "info");
+  });
+  btnClear.addEventListener("click", function () {
+    if (st.running) return;
+    if (!st.items.length) { setStatus("이미 비어 있습니다.", "info"); return; }
+    resetItems(true);
+    showNotice([], 0, 0);
+    setStatus("목록과 변환 결과를 비웠습니다. 원본 파일은 그대로 있습니다.", "info");
+  });
+  btnZip.addEventListener("click", function () { downloadZip(); });
+
+  btnPick.addEventListener("click", function (e) {
+    e.stopPropagation();
+    if (st.running) return;
+    fileInput.click();
+  });
+  drop.addEventListener("click", function () {
+    if (st.running) return;
+    fileInput.click();
+  });
+  drop.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      if (!st.running) fileInput.click();
+    }
+  });
+  fileInput.addEventListener("change", function () {
+    var files = Array.prototype.slice.call(fileInput.files || []);
+    fileInput.value = "";
+    if (files.length) takeFiles(files);
+  });
+
+  ["dragenter", "dragover"].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) {
+      e.preventDefault();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = "copy";
+      drop.classList.add("drag");
+    });
+  });
+  ["dragleave", "dragend"].forEach(function (ev) {
+    drop.addEventListener(ev, function () { drop.classList.remove("drag"); });
+  });
+  drop.addEventListener("drop", function (e) {
+    e.preventDefault();
+    drop.classList.remove("drag");
+    if (e.dataTransfer && e.dataTransfer.files) takeFiles(e.dataTransfer.files);
+  });
+  window.addEventListener("dragover", function (e) { e.preventDefault(); });
+  window.addEventListener("drop", function (e) {
+    if (e.target === drop || drop.contains(e.target)) return;
+    e.preventDefault();
+  });
+
+  /* ── 시작 ────────────────────────────────────────── */
+  syncFmtButtons();
+  syncWidthButtons();
+  syncAlphaWarn();
+  syncButtons();
+})();
+</script>
+</body>
+</html>
