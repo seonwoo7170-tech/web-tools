@@ -196,8 +196,7 @@ footer a{color:var(--muted)}
 <a class="skip" href="#tool">본문 바로가기</a>
 
 <header class="site-head">
-  <!-- 허브(/)-이미지 변환(/image-convert/)-PDF 합치기(/pdf-merge/)는 배포되어 링크를 열었고,
-       미배포 경로(PDF 분할)는 배포 전까지 숨김을 유지한다. -->
+  <!-- 허브(/)-이미지 변환(/image-convert/)-PDF 합치기(/pdf-merge/)-PDF 분할(/pdf-split/) 4종 모두 라이브라 링크를 노출한다. -->
   <nav class="hubnav" aria-label="도구 허브">
     <a class="brand" href="/">5분 정보 <b>도구</b></a>
     <div class="hubnav-links">
@@ -205,7 +204,7 @@ footer a{color:var(--muted)}
       <a href="/text-count/" aria-current="page">글자수 세기</a>
       <a href="/image-convert/">이미지 변환</a>
       <a href="/pdf-merge/">PDF 합치기</a>
-      <a href="/pdf-split/" hidden style="display:none">PDF 분할</a>
+      <a href="/pdf-split/">PDF 분할</a>
     </div>
   </nav>
 </header>
@@ -348,14 +347,14 @@ footer a{color:var(--muted)}
     </ul>
   </section>
 
-  <!-- 관련 도구: 배포된 허브·이미지 변환·PDF 합치기만 표시하고, 미배포 PDF 분할 링크는 숨김을 유지한다. -->
+  <!-- 관련 도구: 라이브인 허브·이미지 변환·PDF 합치기·PDF 분할 4종을 모두 표시한다. -->
   <section class="sec" id="related" aria-labelledby="related-h">
     <h2 id="related-h">관련 도구</h2>
     <div class="rel">
       <a href="/"><b>도구 허브</b><span>5분 정보의 무료 도구 모음</span></a>
       <a href="/image-convert/"><b>이미지 변환</b><span>JPG·PNG·WebP 변환과 리사이즈</span></a>
       <a href="/pdf-merge/"><b>PDF 합치기</b><span>여러 PDF를 한 파일로</span></a>
-      <a href="/pdf-split/" hidden style="display:none"><b>PDF 분할</b><span>페이지 범위 추출·나눠 저장</span></a>
+      <a href="/pdf-split/"><b>PDF 분할</b><span>페이지 범위 추출·나눠 저장</span></a>
     </div>
   </section>
 
