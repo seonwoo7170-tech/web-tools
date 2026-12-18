@@ -10,13 +10,13 @@
 <link rel="alternate" hreflang="ko" href="https://tool.5minutes-info.com/image-convert/">
 <link rel="alternate" hreflang="x-default" href="https://tool.5minutes-info.com/image-convert/">
 <title>이미지 WebP 변환·리사이즈 무료 - 업로드 없이</title>
-<meta name="description" content="JPG·PNG·WebP 이미지를 WebP·JPG·PNG로 바꾸고 폭을 리사이즈합니다. 최대 20장을 한 번에 ZIP으로 받기. 선택한 파일은 서버로 업로드되지 않고 브라우저 안에서만 처리됩니다.">
+<meta name="description" content="JPG·PNG·WebP 이미지를 WebP·JPG·PNG로 바꾸고 폭을 리사이즈합니다. 최대 20장을 한 번에 ZIP으로 받기. 선택한 파일은 우리 서버로 업로드되지 않고 브라우저 안에서만 처리됩니다.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="5분 정보 도구">
 <meta property="og:title" content="이미지 WebP 변환·리사이즈 무료 - 업로드 없이">
-<meta property="og:description" content="JPG·PNG·WebP를 WebP·JPG·PNG로 변환하고 폭을 줄입니다. 최대 20장, ZIP 한 번에. 선택한 파일은 서버로 전송되지 않습니다.">
+<meta property="og:description" content="JPG·PNG·WebP를 WebP·JPG·PNG로 변환하고 폭을 줄입니다. 최대 20장, ZIP 한 번에. 선택한 파일은 우리 서버로 전송되지 않습니다.">
 <meta name="theme-color" content="#f6f8fc">
 <style>
 :root{
@@ -279,7 +279,7 @@ footer a{color:var(--muted)}
     </div>
     <input type="file" id="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple class="sr-only" tabindex="-1" aria-hidden="true">
 
-    <p class="privacy-line" id="privacy-line"><span class="lock" aria-hidden="true">🔒</span><span><b>선택한 파일은 서버로 업로드되지 않고 이 기기의 브라우저 안에서만 처리됩니다.</b> 변환 결과는 내려받기 전까지 메모리에만 있고, 새로고침하면 사라집니다.</span></p>
+    <p class="privacy-line" id="privacy-line"><span class="lock" aria-hidden="true">🔒</span><span><b>선택한 파일은 우리 서버로 업로드되지 않고 이 기기의 브라우저 안에서만 처리됩니다.</b> 변환 결과는 내려받기 전까지 메모리에만 있고, 새로고침하면 사라집니다.</span></p>
 
     <div class="notice" id="file-notice" role="alert" hidden></div>
 
@@ -389,7 +389,7 @@ footer a{color:var(--muted)}
     </dl>
     <h3>선택한 파일은 어디로 가나요</h3>
     <ul class="plain">
-      <li><b>선택한 파일은 서버로 업로드되지 않고 이 기기의 브라우저 안에서만 처리됩니다.</b> 읽기·변환·ZIP 만들기가 모두 이 브라우저 안에서 끝납니다.</li>
+      <li><b>선택한 파일은 우리 서버로 업로드되지 않고 이 기기의 브라우저 안에서만 처리됩니다.</b> 읽기·변환·ZIP 만들기가 모두 이 브라우저 안에서 끝납니다.</li>
       <li>변환 결과는 내려받기 전까지 메모리에만 있습니다. <b>[목록 비우기]</b>나 새로고침으로 사라지고, 원본 파일은 이 기기에 그대로 남습니다.</li>
       <li>이 페이지에는 광고 영역이 있고, 광고가 게재되면 광고 사업자의 스크립트가 로드될 수 있습니다. 그 경우에도 선택한 파일의 이름(파일명)은 광고·분석 요청에 넣지 않습니다.</li>
       <li>브라우저 확장 프로그램이나 기기 자체의 화면 캡처처럼 이 페이지 밖에서 일어나는 일은 이 도구가 통제할 수 없습니다.</li>
@@ -404,7 +404,7 @@ footer a{color:var(--muted)}
       <li><details><summary>투명한 PNG를 JPG로 바꾸면 배경이 검게 나오나요?</summary><p class="a">검게 나오지 않습니다. JPG로 변환할 때 투명한 부분을 흰색(#ffffff)으로 채우고, 변환 전에 화면에서 경고합니다. 투명 배경을 살리려면 WebP나 PNG를 고르세요.</p></details></li>
       <li><details><summary>세로로 찍은 사진이 눕지 않나요?</summary><p class="a">눕지 않습니다. 사진에 기록된 EXIF 방향 값을 먼저 반영한 뒤 리사이즈와 인코딩을 하기 때문입니다. 결과 파일에는 방향 정보가 남지 않지만 이미 올바른 방향으로 저장됩니다.</p></details></li>
       <li><details><summary>사진 위치(GPS) 정보도 지워지나요?</summary><p class="a">지워집니다. 결과 파일은 캔버스로 다시 인코딩해 만들어지므로 EXIF·GPS·촬영 기기 정보가 들어가지 않습니다. 원본 파일은 그대로 두니, 원본을 공유할 때는 따로 확인하세요.</p></details></li>
-      <li><details><summary>파일이 서버로 올라가나요?</summary><p class="a">아닙니다. 이미지는 이 브라우저 안에서만 읽고 변환하고 ZIP 파일도 브라우저 안에서 만듭니다. 다만 페이지에 광고가 게재되면 광고 사업자(구글)의 광고 요청이 나가며, 그 요청에 파일 이름은 넣지 않습니다.</p></details></li>
+      <li><details><summary>파일이 우리 서버로 올라가나요?</summary><p class="a">아닙니다. 이미지는 이 브라우저 안에서만 읽고 변환하고 ZIP 파일도 브라우저 안에서 만듭니다. 다만 페이지에 광고가 게재되면 광고 사업자(구글)의 광고 요청이 나가며, 그 요청에 파일 이름은 넣지 않습니다.</p></details></li>
       <li><details><summary>한 번에 몇 장까지 바꿀 수 있나요?</summary><p class="a">한 번에 20장, 장당 30MB·5,000만 화소, 목록 전체 합계 150MB까지입니다. 한도를 넘은 파일만 '상한 초과'로 표시되고 나머지는 계속 변환되니, 실패한 파일만 줄이거나 다른 사진으로 바꿔 다시 시도하면 됩니다.</p></details></li>
       <li><details><summary>휴대폰에서도 쓸 수 있나요?</summary><p class="a">같은 페이지가 모바일 화면에 맞춰 열립니다. 지금까지 확인한 환경은 리눅스 크롬(헤드리스)이고, iOS Safari·Firefox는 아직 확인하지 못했습니다.</p></details></li>
     </ul>
@@ -422,7 +422,7 @@ footer a{color:var(--muted)}
   </section>
 
   <footer>
-    <span>© 2026 5분 정보 도구 · 선택한 파일은 서버로 전송되지 않습니다.</span>
+    <span>© 2026 5분 정보 도구 · 선택한 파일은 우리 서버로 전송되지 않습니다.</span>
     <span><a href="../">홈</a> · <a href="../text-count/">글자수 세기</a> · <a href="#limits">지원 범위</a> · <a href="#how">사용법</a></span>
   </footer>
 </main>
@@ -436,7 +436,7 @@ footer a{color:var(--muted)}
     {"@type":"Question","name":"투명한 PNG를 JPG로 바꾸면 배경이 검게 나오나요?","acceptedAnswer":{"@type":"Answer","text":"검게 나오지 않습니다. JPG로 변환할 때 투명한 부분을 흰색(#ffffff)으로 채우고, 변환 전에 화면에서 경고합니다. 투명 배경을 살리려면 WebP나 PNG를 고르세요."}},
     {"@type":"Question","name":"세로로 찍은 사진이 눕지 않나요?","acceptedAnswer":{"@type":"Answer","text":"눕지 않습니다. 사진에 기록된 EXIF 방향 값을 먼저 반영한 뒤 리사이즈와 인코딩을 하기 때문입니다. 결과 파일에는 방향 정보가 남지 않지만 이미 올바른 방향으로 저장됩니다."}},
     {"@type":"Question","name":"사진 위치(GPS) 정보도 지워지나요?","acceptedAnswer":{"@type":"Answer","text":"지워집니다. 결과 파일은 캔버스로 다시 인코딩해 만들어지므로 EXIF·GPS·촬영 기기 정보가 들어가지 않습니다. 원본 파일은 그대로 두니, 원본을 공유할 때는 따로 확인하세요."}},
-    {"@type":"Question","name":"파일이 서버로 올라가나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 이미지는 이 브라우저 안에서만 읽고 변환하고 ZIP 파일도 브라우저 안에서 만듭니다. 다만 페이지에 광고가 게재되면 광고 사업자(구글)의 광고 요청이 나가며, 그 요청에 파일 이름은 넣지 않습니다."}},
+    {"@type":"Question","name":"파일이 우리 서버로 올라가나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 이미지는 이 브라우저 안에서만 읽고 변환하고 ZIP 파일도 브라우저 안에서 만듭니다. 다만 페이지에 광고가 게재되면 광고 사업자(구글)의 광고 요청이 나가며, 그 요청에 파일 이름은 넣지 않습니다."}},
     {"@type":"Question","name":"한 번에 몇 장까지 바꿀 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"한 번에 20장, 장당 30MB·5,000만 화소, 목록 전체 합계 150MB까지입니다. 한도를 넘은 파일만 '상한 초과'로 표시되고 나머지는 계속 변환되니, 실패한 파일만 줄이거나 다른 사진으로 바꿔 다시 시도하면 됩니다."}},
     {"@type":"Question","name":"휴대폰에서도 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"같은 페이지가 모바일 화면에 맞춰 열립니다. 지금까지 확인한 환경은 리눅스 크롬(헤드리스)이고, iOS Safari·Firefox는 아직 확인하지 못했습니다."}}
   ]
