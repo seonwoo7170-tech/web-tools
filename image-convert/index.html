@@ -72,10 +72,12 @@ h1{margin:0 0 6px;font-size:clamp(23px,4vw,32px);letter-spacing:-.02em;line-heig
 .hero .hero-note{margin-top:6px;color:var(--muted);font-size:12.5px}
 
 /* ── 광고 슬롯: 정적 배치 + 높이 예약(CLS 방지) ── */
-.ad-slot{position:static;display:block;width:100%;margin:0;padding:0;background:transparent;border:0}
-#ad-top{min-height:100px;margin:14px 0 16px}
-#ad-result{min-height:120px;margin:32px 0 8px}
-#ad-mid{min-height:250px;margin:20px 0}
+.ad-slot{display:block;width:100%;margin:28px 0;padding:0;background:transparent;border:0;text-align:center}
+.ad-slot .ad-slot-label{display:block;margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-align:center}
+.ad-slot ins.adsbygoogle{display:block !important;min-height:90px}
+#ad-top{min-height:100px;margin:18px 0}
+#ad-result{min-height:120px;margin:32px 0 12px}
+#ad-mid{min-height:250px;margin:32px 0}
 
 /* ── 도구 카드 ── */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(14px,2.4vw,20px)}
@@ -241,9 +243,16 @@ footer a{color:var(--muted)}
   .res{grid-template-columns:56px minmax(0,1fr)}
   .res-dl{grid-column:1 / -1;width:100%}
   input[type=number]{font-size:16px}
-  #ad-result{margin-top:24px}
+  #ad-result{margin-top:28px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ── 쿠팡 파트너스 다이나믹 배너: 넓은 데스크톱 우측 사이드 레일 ── */
+.coupang-rail{display:none;position:fixed;top:50%;right:16px;transform:translateY(-50%);width:160px;z-index:40}
+.coupang-rail-slot{width:160px;min-height:600px}
+.coupang-rail-note{margin:8px 0 0;font-size:10px;line-height:1.5;color:#475467;text-align:left;word-break:keep-all;overflow-wrap:anywhere}
+@media (min-width:1440px){.coupang-rail{display:block}}
+.coupang-rail.coupang-rail-off{display:none !important}
 </style>
 </head>
 <body>
@@ -270,7 +279,11 @@ footer a{color:var(--muted)}
     <p class="hero-note">회원가입 없이 무료 · 설치 없이 브라우저에서 바로</p>
   </div>
 
-  <div id="ad-top" class="ad-slot" aria-hidden="true"></div>
+  <div id="ad-top" class="ad-slot ad-slot-wrap">
+    <span class="ad-slot-label">광고</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8503212673862338" data-ad-slot="6476267529" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
 
   <section class="card" id="tool" aria-labelledby="tool-h">
     <h2 id="tool-h" class="sr-only">이미지 WebP 변환과 리사이즈 도구</h2>
@@ -358,7 +371,11 @@ footer a{color:var(--muted)}
     <ul class="reslist" id="result-list"></ul>
   </section>
 
-  <div id="ad-result" class="ad-slot" aria-hidden="true"></div>
+  <div id="ad-result" class="ad-slot ad-slot-wrap">
+    <span class="ad-slot-label">광고</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8503212673862338" data-ad-slot="6476267529" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
 
   <section class="sec" id="how" aria-labelledby="how-h">
     <h2 id="how-h">사용법 3단계</h2>
@@ -370,7 +387,11 @@ footer a{color:var(--muted)}
     <p>원본 파일은 이 기기에 그대로 남습니다. 이 도구는 원본을 고치지 않고 새 파일을 만들어 내려받게 합니다.</p>
   </section>
 
-  <div id="ad-mid" class="ad-slot" aria-hidden="true"></div>
+  <div id="ad-mid" class="ad-slot ad-slot-wrap">
+    <span class="ad-slot-label">광고</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8503212673862338" data-ad-slot="6476267529" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
 
   <section class="sec" id="limits" aria-labelledby="limits-h">
     <h2 id="limits-h">지원 범위와 제한</h2>
@@ -1457,5 +1478,38 @@ footer a{color:var(--muted)}
   syncButtons();
 })();
 </script>
+
+<!-- 쿠팡 파트너스 다이나믹 배너(5minutes-사이드바): 1440px 이상 데스크톱 여백에만 표시 -->
+<aside class="coupang-rail" id="coupang-rail" aria-label="쿠팡 파트너스 배너">
+  <div class="coupang-rail-slot" id="coupang-rail-slot"></div>
+  <p class="coupang-rail-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+</aside>
+<script>
+(function () {
+  var rail = document.getElementById("coupang-rail");
+  if (!rail) return;
+  var slot = document.getElementById("coupang-rail-slot");
+  var mq = window.matchMedia("(min-width: 1440px)");
+  var loaded = false;
+  function load() {
+    if (loaded || !mq.matches) return;
+    loaded = true;
+    var s = document.createElement("script");
+    s.src = "https://ads-partners.coupang.com/g.js";
+    s.async = true;
+    s.onload = function () {
+      if (!window.PartnersCoupang) return;
+      try {
+        new window.PartnersCoupang.G({"id":1069596,"template":"carousel","trackingCode":"AF2101662","width":"160","height":"600","tsource":"","container":"#coupang-rail-slot"});
+      } catch (e) {}
+    };
+    slot.appendChild(s);
+  }
+  if (mq.matches) load();
+  if (mq.addEventListener) mq.addEventListener("change", load);
+  else if (mq.addListener) mq.addListener(load);
+})();
+</script>
+
 </body>
 </html>
