@@ -279,11 +279,31 @@ footer a{color:var(--muted)}
     <p class="hero-note">회원가입 없이 무료 · 설치 없이 브라우저에서 바로</p>
   </div>
 
-  <div id="ad-top" class="ad-slot ad-slot-wrap">
-    <span class="ad-slot-label">광고</span>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8503212673862338" data-ad-slot="6476267529" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-  </div>
+  <script>
+  (function () {
+    if (!window.matchMedia || !window.matchMedia("(min-width: 561px)").matches) return;
+    var hero = document.querySelector(".hero");
+    if (!hero) return;
+    var ad = document.createElement("div");
+    ad.id = "ad-top";
+    ad.className = "ad-slot ad-slot-wrap";
+    var label = document.createElement("span");
+    label.className = "ad-slot-label";
+    label.textContent = "광고";
+    var ins = document.createElement("ins");
+    ins.className = "adsbygoogle";
+    ins.style.display = "block";
+    ins.setAttribute("data-ad-client", "ca-pub-8503212673862338");
+    ins.setAttribute("data-ad-slot", "6476267529");
+    ins.setAttribute("data-ad-format", "auto");
+    ins.setAttribute("data-full-width-responsive", "true");
+    ad.appendChild(label);
+    ad.appendChild(ins);
+    hero.insertAdjacentElement("afterend", ad);
+    window.adsbygoogle = window.adsbygoogle || [];
+    window.adsbygoogle.push({});
+  })();
+  </script>
 
   <section class="card" id="tool" aria-labelledby="tool-h">
     <h2 id="tool-h" class="sr-only">이미지 WebP 변환과 리사이즈 도구</h2>
