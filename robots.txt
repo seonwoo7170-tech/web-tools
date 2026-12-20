@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://tool.5minutes-info.com/sitemap.xml
+#DaumWebMasterTool:ff3e59971d840db6ff393600d21ac55e3114e29b7bf9552c68acbfb39b2e9024:ubzIveTGtsxhBV8rQHuYmA==
