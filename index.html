@@ -24,6 +24,10 @@
 <meta property="og:title" content="5분 정보 도구 - 브라우저에서 바로 쓰는 무료 웹 도구">
 <meta property="og:description" content="글자수 세기, 이미지 변환, PDF 합치기·분할. 설치 없이 무료로, 입력한 내용은 우리 서버로 전송되지 않습니다.">
 <meta property="og:url" content="https://tool.5minutes-info.com/">
+<meta property="og:image" content="https://tool.5minutes-info.com/og/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="5분 정보 도구 - 설치 없이 브라우저에서 바로 쓰는 무료 웹 도구">
 <meta name="theme-color" content="#f6f8fc">
 <style>
 :root{
@@ -77,6 +81,11 @@ a.tile:hover{border-color:#c9d8ff;transform:translateY(-1px);transition:border-c
 .sec li{margin:4px 0}
 .note{margin-top:18px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);font-size:13.5px;color:var(--ink2)}
 .note b{color:var(--ink)}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;margin:4px 0 0}
+.quick a{display:block;text-decoration:none;color:var(--ink);background:#f8fafd;border:1px solid #eef2f8;border-radius:12px;padding:11px 12px}
+.quick a:hover{background:var(--brand-soft);border-color:#d7e3ff}
+.quick b{display:block;font-size:14px;font-weight:900}
+.quick span{display:block;font-size:12.8px;color:var(--ink2);margin-top:3px;line-height:1.55}
 footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted)}
 footer a{color:var(--muted)}
 .ad-slot{display:block;width:100%;margin:28px 0;padding:0;background:transparent;border:0;text-align:center}
@@ -207,6 +216,39 @@ footer a{color:var(--muted)}
   </section>
 
   <p class="note"><b>도구 4종을 모두 사용할 수 있습니다.</b> <a href="/text-count/">글자수 세기</a>·<a href="/image-convert/">이미지 변환·리사이즈</a>·<a href="/pdf-merge/">PDF 합치기</a>·<a href="/pdf-split/">PDF 분할</a> 네 가지 모두 로그인·설치 없이 무료로 쓰실 수 있습니다.</p>
+
+  <section class="sec" id="summary">
+    <h2>도구별 한 줄 요약</h2>
+    <div class="quick">
+      <a href="/text-count/">
+        <b>글자수 세기·텍스트 변환</b>
+        <span>공백 포함·제외 글자수, 단어·줄·문단 수, UTF-8 바이트를 붙여넣는 즉시 셉니다. 자기소개서 분량 확인과 대소문자·공백 정리, URL/Base64 변환까지 한 화면에서.</span>
+      </a>
+      <a href="/image-convert/">
+        <b>이미지 변환·리사이즈</b>
+        <span>JPG·PNG·WebP를 WebP·JPG·PNG로 바꾸고 원하는 폭으로 줄여 사진 용량을 다이어트합니다. 최대 20장을 ZIP으로 한 번에.</span>
+      </a>
+      <a href="/pdf-merge/">
+        <b>PDF 합치기</b>
+        <span>여러 PDF의 순서를 바꿔 하나로 합치고 파일명을 정해 내려받습니다. 합계 100MB·500페이지·30개까지.</span>
+      </a>
+      <a href="/pdf-split/">
+        <b>PDF 분할</b>
+        <span>필요한 페이지 범위만 골라 한 파일로 모으거나 구간별·N페이지씩 나눕니다. 결과는 ZIP으로 한 번에.</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec" id="when">
+    <h2>이런 상황에 쓰세요</h2>
+    <p>검색으로 찾아오셨다면 아래 상황에 맞는 도구로 바로 이동하세요. 네 가지 도구 모두 회원가입·설치 없이 무료입니다.</p>
+    <ul>
+      <li><b>자기소개서·과제 제출 전 분량 확인</b> → <a href="/text-count/">글자수 세기</a>에 붙여넣으면 공백 포함·제외 글자수와 바이트를 바로 볼 수 있습니다.</li>
+      <li><b>사진 첨부가 너무 커서 줄여야 할 때</b> → <a href="/image-convert/">이미지 변환·리사이즈</a>에서 WebP로 바꾸거나 폭을 1280px로 줄여 용량을 덜어 냅니다.</li>
+      <li><b>나뉜 PDF 여러 개를 한 파일로 묶어야 할 때</b> → <a href="/pdf-merge/">PDF 합치기</a>에서 순서를 맞춰 합칩니다.</li>
+      <li><b>긴 PDF에서 필요한 페이지만 뽑아야 할 때</b> → <a href="/pdf-split/">PDF 분할</a>의 범위 추출에 1-3, 5, 7-10처럼 적습니다.</li>
+    </ul>
+  </section>
 
   <!-- 광고: 수동 디스플레이 슬롯 -->
   <div class="ad-slot ad-slot-wrap">
