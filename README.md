@@ -8,6 +8,10 @@
 |---|---|
 | `/` | 도구 허브 (`index.html`) — 앞으로 붙는 도구의 목록 |
 | `/text-count/` | 글자수 세기·텍스트 변환 (공백 포함/제외, 단어·줄·문단, UTF-8 바이트, 대소문자·공백 정리·URL/Base64) |
+| `/image-convert/` | 이미지 변환·리사이즈 (JPG·PNG·WebP → WebP·JPG·PNG, 최대 20장 ZIP) |
+| `/pdf-merge/` | PDF 합치기·병합 (순서 바꿔 한 파일로, 합계 100MB·500페이지·30개) |
+| `/pdf-split/` | PDF 분할·페이지 추출 (범위 추출·구간별·N페이지씩) |
+| `/og/` | OG 이미지 5장 (1200×630 PNG) — 각 페이지 `og:image` |
 | `/sitemap.xml`, `/robots.txt` | 검색엔진용 |
 | `/404.html` | 없는 주소 안내 |
 
